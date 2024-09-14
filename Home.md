@@ -12,12 +12,21 @@
 
 # Overview of this Wiki
 
+### [initial_setup](../wiki/initial_setup)
+> - Inviting the bot to your discord server
+> - Registering your nation
+> - Registering your alliance
+> - Creating and registering roles
+> - Remove a role alias
+> - Setting your API Key
 ### [hosting_locutus](../wiki/hosting_locutus)
 > - 1. Obtaining a Locutus `.jar` file <a name="obtaining-a-locutus-jar-file"></a>
 > - 3. Setting up the config yaml <a name="setting-up-the-config-yaml"></a>
 > - 4. Credentials for Google Sheets <a name="credentials-for-google-sheets"></a>
 ### [commands](../wiki/commands)
 > List and description of all commands.
+### [guild_settings](../wiki/guild_settings)
+> List and description of all guild settings.
 ### [arguments](../wiki/arguments)
 > List and description of all arguments types used in commands.
 ### [war_alerts](../wiki/war_alerts)
