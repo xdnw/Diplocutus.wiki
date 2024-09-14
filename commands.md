@@ -80,17 +80,6 @@ List the ids of users who reacted
 
 ---
 
-## /admin sync syncinterviews
-Force an update of all interview channels and print the results
-
-`This command has no arguments`
-
-
-**Permission:**
-- [Role(INTERNAL_AFFAIRS/INTERNAL_AFFAIRS_STAFF, any)](permissions#role)
-
----
-
 ## /admin sync warrooms
 Sync and debug war rooms
 
@@ -279,6 +268,35 @@ nation id, name or url
 
 ---
 
+## /alliance departures
+`This command is public`
+
+List the alliance rank changes of a nation or alliance members
+
+**Arguments:**
+
+`<nationOrAlliance>` - [NationOrAlliance](arguments#nationoralliance)
+A nation or alliance name, url or id. Prefix with `AA:` or `nation:` to avoid ambiguity if there exists both by the same name or id
+`[time]` - [Long\[Timestamp\]](arguments#longtimestamp)
+Date to start from
+(A unix timestamp, a DMY date or a time difference that will resolve to a timestamp from the current date)
+`[filter]` - [NationList](arguments#nationlist)
+Only include these nations
+(A comma separated list of nations, alliances and filters)
+`[-a ignoreInactives]` - [boolean](arguments#boolean)
+Ignore inactive nations (7 days)
+`[-v ignoreVM]` - [boolean](arguments#boolean)
+Ignore nations in vacation mode
+`[-m ignoreMembers]` - [boolean](arguments#boolean)
+Ignore nations currently a member of an alliance
+`[-i listIds]` - [boolean](arguments#boolean)
+Attach a list of all nation ids found
+`[-s sheet]` - [SpreadSheet](arguments#spreadsheet)
+A google spreadsheet id or url
+For shorthand, use a comma when specifying the sheet tab e.g. `sheet:ID,TAB_NAME`For a url, append `#gid=1234` or `#tab=tabName` to specify the id of the tab to use
+
+---
+
 ## /alliance listAllianceMembers
 List all in-game alliance members
 
@@ -292,6 +310,21 @@ A whole number
 
 ---
 
+## /alliance revenue
+`This command is public`
+
+Get the revenue of nations or alliances
+Equilibrium taxrate is where the value of raws consumed matches the value taxed
+
+**Arguments:**
+
+`<nations>` - [NationList](arguments#nationlist)
+A comma separated list of nations, alliances and filters
+`[-s snapshotDate]` - [Long\[Timestamp\]](arguments#longtimestamp)
+A unix timestamp, a DMY date or a time difference that will resolve to a timestamp from the current date
+
+---
+
 ## /alliance stats counterStats
 `This command is public`
 
@@ -301,6 +334,35 @@ View the percent times an alliance counters in-game wars
 
 `<alliance>` - [DBAlliance](arguments#dballiance)
 An alliance name id or url
+
+---
+
+## /alliance stockpile
+View the resources in a nation or alliance
+
+**Arguments:**
+
+`<nationOrAlliance>` - [NationOrAlliance](arguments#nationoralliance)
+A nation or alliance name, url or id. Prefix with `AA:` or `nation:` to avoid ambiguity if there exists both by the same name or id
+
+**Permission:**
+- [Role(MEMBER)](permissions#role)
+- [IsAlliance](permissions#isalliance)
+
+---
+
+## /alliance treaty list
+`This command is public`
+
+List the treaties of the provided alliances
+Note: If you have the FORIEGN_AFFAIRS role you can view the pending treaties of your own alliance from its guild
+
+**Arguments:**
+
+`<alliances>` - [Set&lt;DBAlliance&gt;](arguments#setdballiance)
+A comma separated list of alliances
+`[treatyFilter]` - [Predicate&lt;Treaty&gt;](arguments#predicatetreaty)
+A treaty between two alliances
 
 ---
 
@@ -559,6 +621,20 @@ For shorthand, use a comma when specifying the sheet tab e.g. `sheet:ID,TAB_NAME
 **Permission:**
 - [IsAlliance](permissions#isalliance)
 - [Role(INTERNAL_AFFAIRS_STAFF/MENTOR/INTERVIEWER, any)](permissions#role)
+
+---
+
+## /build get
+Get a nations build
+
+**Arguments:**
+
+`<nation>` - [DBNation](arguments#dbnation)
+nation id, name or url
+`[-u update]` - [boolean](arguments#boolean)
+
+**Permission:**
+- [Role(MEMBER)](permissions#role)
 
 ---
 
@@ -2328,23 +2404,6 @@ View the interview message
 
 ---
 
-## /interview recruitmentRankings
-`This command is public`
-
-Rank alliances by their new members over a timeframe
-
-**Arguments:**
-
-`<cutoff>` - [long\[Timestamp\]](arguments#longtimestamp)
-Date to start from
-(A unix timestamp, a DMY date or a time difference that will resolve to a timestamp from the current date)
-`[topX=80]` - [int](arguments#int)
-Top X alliances to show in the ranking
-(A whole number)
-`[-u uploadFile]` - [boolean](arguments#boolean)
-
----
-
 ## /interview setReferrer
 Set yourself as the referrer for a user
 
@@ -2367,6 +2426,17 @@ Allowed categories: `INACTIVE,ENTRY,RAIDS,BANK,SPIES,BUILD,COUNTERS,TEST,ARCHIVE
 
 `[sortCategorized=true]` - [boolean](arguments#boolean)
 Sort channels already in a category
+
+**Permission:**
+- [Role(INTERNAL_AFFAIRS/INTERNAL_AFFAIRS_STAFF, any)](permissions#role)
+
+---
+
+## /interview syncInterviews
+Force an update of all interview channels and print the results
+
+`This command has no arguments`
+
 
 **Permission:**
 - [Role(INTERNAL_AFFAIRS/INTERNAL_AFFAIRS_STAFF, any)](permissions#role)
@@ -2495,35 +2565,6 @@ Example: `myarg1:myvalue1 myarg2:myvalue2`
 
 ---
 
-## /nation departures
-`This command is public`
-
-List the alliance rank changes of a nation or alliance members
-
-**Arguments:**
-
-`<nationOrAlliance>` - [NationOrAlliance](arguments#nationoralliance)
-A nation or alliance name, url or id. Prefix with `AA:` or `nation:` to avoid ambiguity if there exists both by the same name or id
-`[time]` - [Long\[Timestamp\]](arguments#longtimestamp)
-Date to start from
-(A unix timestamp, a DMY date or a time difference that will resolve to a timestamp from the current date)
-`[filter]` - [NationList](arguments#nationlist)
-Only include these nations
-(A comma separated list of nations, alliances and filters)
-`[-a ignoreInactives]` - [boolean](arguments#boolean)
-Ignore inactive nations (7 days)
-`[-v ignoreVM]` - [boolean](arguments#boolean)
-Ignore nations in vacation mode
-`[-m ignoreMembers]` - [boolean](arguments#boolean)
-Ignore nations currently a member of an alliance
-`[-i listIds]` - [boolean](arguments#boolean)
-Attach a list of all nation ids found
-`[-s sheet]` - [SpreadSheet](arguments#spreadsheet)
-A google spreadsheet id or url
-For shorthand, use a comma when specifying the sheet tab e.g. `sheet:ID,TAB_NAME`For a url, append `#gid=1234` or `#tab=tabName` to specify the id of the tab to use
-
----
-
 ## /nation development
 `No description provided`
 
@@ -2533,20 +2574,6 @@ For shorthand, use a comma when specifying the sheet tab e.g. `sheet:ID,TAB_NAME
 nation id, name or url
 `[-u update]` - [boolean](arguments#boolean)
 `[-n full_numbers]` - [boolean](arguments#boolean)
-
-**Permission:**
-- [Role(MEMBER)](permissions#role)
-
----
-
-## /nation list buildings
-Get a nations build
-
-**Arguments:**
-
-`<nation>` - [DBNation](arguments#dbnation)
-nation id, name or url
-`[-u update]` - [boolean](arguments#boolean)
 
 **Permission:**
 - [Role(MEMBER)](permissions#role)
@@ -2622,21 +2649,6 @@ nation id, name or url
 
 ---
 
-## /nation revenue
-`This command is public`
-
-Get the revenue of nations or alliances
-Equilibrium taxrate is where the value of raws consumed matches the value taxed
-
-**Arguments:**
-
-`<nations>` - [NationList](arguments#nationlist)
-A comma separated list of nations, alliances and filters
-`[-s snapshotDate]` - [Long\[Timestamp\]](arguments#longtimestamp)
-A unix timestamp, a DMY date or a time difference that will resolve to a timestamp from the current date
-
----
-
 ## /nation score
 `This command is public`
 
@@ -2659,57 +2671,6 @@ A decimal number
 `[WarIndex]` - [Double](arguments#double)
 `[TechIndex]` - [Double](arguments#double)
 `[UnfilledJobsPenality]` - [Double](arguments#double)
-
----
-
-## /nation sheet NationSheet
-A sheet of nations stats with customizable columns
-See <https://github.com/xdnw/diplocutus/wiki/nation_placeholders> for a list of placeholders
-
-**Arguments:**
-
-`<nations>` - [NationList](arguments#nationlist)
-A comma separated list of nations, alliances and filters
-`<columns>` - [List&lt;String&gt;\[TextArea\]](arguments#liststringtextarea)
-A space separated list of columns to use in the sheet
-Can include NationAttribute as placeholders in columns
-All NationAttribute placeholders must be surrounded by {} e.g. {nation}
-(Multiple words or text separated by spaces
-Use quotes for multi-word arguments)
-`[-t snapshotTime]` - [Long\[Timestamp\]](arguments#longtimestamp)
-A unix timestamp, a DMY date or a time difference that will resolve to a timestamp from the current date
-`[-s sheet]` - [SpreadSheet](arguments#spreadsheet)
-A google spreadsheet id or url
-For shorthand, use a comma when specifying the sheet tab e.g. `sheet:ID,TAB_NAME`For a url, append `#gid=1234` or `#tab=tabName` to specify the id of the tab to use
-
-**Permission:**
-- [Role(MILCOM/ECON/INTERNAL_AFFAIRS, any)](permissions#role)
-
----
-
-## /nation stockpile
-View the resources in a nation or alliance
-
-**Arguments:**
-
-`<nationOrAlliance>` - [NationOrAlliance](arguments#nationoralliance)
-A nation or alliance name, url or id. Prefix with `AA:` or `nation:` to avoid ambiguity if there exists both by the same name or id
-
-**Permission:**
-- [Role(MEMBER)](permissions#role)
-- [IsAlliance](permissions#isalliance)
-
----
-
-## /nation wars
-`This command is public`
-
-Show war info for a nation
-
-**Arguments:**
-
-`<nation>` - [DBNation](arguments#dbnation)
-nation id, name or url
 
 ---
 
@@ -3632,56 +3593,6 @@ A discord channel name or mention
 
 ---
 
-## /settings_beige_alerts ENEMY_ALERT_CHANNEL
-The #channel to receive alerts when an enemy nation leaves beige
-Requirements for receiving alerts:
-- Must have the `ENEMY_ALERT` or `ENEMY_ALERT_OFFLINE` role
-- Be in range (score)
-- active in the past 24h- Have a free offensive war slot
-- Have at least 70% of the target's military
-- Are online, away, or DND on discord, or have the `ENEMY_ALERT_OFFLINE` role
-
-**Arguments:**
-
-`<channel>` - [MessageChannel](arguments#messagechannel)
-A discord channel name or mention
-
-**Permission:**
-- [Role(ADMIN)](permissions#role)
-
----
-
-## /settings_beige_alerts ENEMY_ALERT_CHANNEL_MODE
-The mode for the enemy alert channel to determine what alerts are posted and who is pinged
-Options:
-- PING_USERS_IN_RANGE
-- PING_ROLE_IN_RANGE
-- PING_ROLE_ALL
-
-**Arguments:**
-
-`<mode>` - [EnemyAlertChannelMode](arguments#enemyalertchannelmode)
-An alert mode for the ENEMY_ALERT_CHANNEL when enemies leave beige
-
-**Permission:**
-- [Role(ADMIN)](permissions#role)
-
----
-
-## /settings_beige_alerts ENEMY_ALERT_FILTER
-A filter for enemies to alert on when they leave beige
-Defaults to `#active_m<7200` (active in the past 5 days)
-
-**Arguments:**
-
-`<filter>` - [NationFilter](arguments#nationfilter)
-A comma separated list of filters (can include nations and alliances)
-
-**Permission:**
-- [Role(ADMIN)](permissions#role)
-
----
-
 ## /settings_default DELEGATE_SERVER
 The guild to delegate unset settings to
 
@@ -3805,58 +3716,6 @@ A discord channel name or mention
 
 ---
 
-## /settings_game_alerts ACTIVITY_ALERTS
-The #channel to receive alerts for activity (e.g. pre blitz)
-
-**Arguments:**
-
-`<channel>` - [MessageChannel](arguments#messagechannel)
-A discord channel name or mention
-
-**Permission:**
-- [Role(ADMIN)](permissions#role)
-
----
-
-## /settings_game_alerts ALLIANCE_EXODUS_TOP_X
-The rank threshold to post exodus alerts for
-
-**Arguments:**
-
-`<rank>` - [int](arguments#int)
-A whole number
-
-**Permission:**
-- [Role(ADMIN)](permissions#role)
-
----
-
-## /settings_game_alerts DELETION_ALERT_CHANNEL
-The channel to receive alerts when any nation in the game deletes
-
-**Arguments:**
-
-`<channel>` - [MessageChannel](arguments#messagechannel)
-A discord channel name or mention
-
-**Permission:**
-- [Role(ADMIN)](permissions#role)
-
----
-
-## /settings_game_alerts ESCALATION_ALERTS
-The #channel to receive alerts for war escalation alerts in orbis
-
-**Arguments:**
-
-`<channel>` - [MessageChannel](arguments#messagechannel)
-A discord channel name or mention
-
-**Permission:**
-- [Role(ADMIN)](permissions#role)
-
----
-
 ## /settings_game_alerts GAME_ALLIANCE_EXODUS_ALERTS
 The #channel to receive alerts when multiple 5+ members leave an alliance
 See also: </settings_game_alerts alliance_exodus_top_x:1283177442340638739>
@@ -3873,33 +3732,6 @@ A discord channel name or mention
 
 ## /settings_game_alerts GAME_LEADER_CHANGE_ALERT
 The #channel to receive alerts when a nation is promoted to leader in an alliance (top 80)
-
-**Arguments:**
-
-`<channel>` - [MessageChannel](arguments#messagechannel)
-A discord channel name or mention
-
-**Permission:**
-- [Role(ADMIN)](permissions#role)
-
----
-
-## /settings_game_alerts REPORT_ALERT_CHANNEL
-The channel to receive alerts when any nation or user is reported to the bot
-See </report add:1283177442722316288>
-
-**Arguments:**
-
-`<channel>` - [MessageChannel](arguments#messagechannel)
-A discord channel name or mention
-
-**Permission:**
-- [Role(ADMIN)](permissions#role)
-
----
-
-## /settings_game_alerts REROLL_ALERT_CHANNEL
-The #channel to receive alerts for nation rerolls
 
 **Arguments:**
 
@@ -3944,6 +3776,135 @@ The channel to receive alerts when a member requests an interview
 
 `<channel>` - [MessageChannel](arguments#messagechannel)
 A discord channel name or mention
+
+**Permission:**
+- [Role(ADMIN)](permissions#role)
+
+---
+
+## /settings_orbis_alerts ACTIVITY_ALERTS
+The #channel to receive alerts for activity (e.g. pre blitz)
+
+**Arguments:**
+
+`<channel>` - [MessageChannel](arguments#messagechannel)
+A discord channel name or mention
+
+**Permission:**
+- [Role(ADMIN)](permissions#role)
+
+---
+
+## /settings_orbis_alerts ALLIANCE_EXODUS_TOP_X
+The rank threshold to post exodus alerts for
+
+**Arguments:**
+
+`<rank>` - [int](arguments#int)
+A whole number
+
+**Permission:**
+- [Role(ADMIN)](permissions#role)
+
+---
+
+## /settings_orbis_alerts DELETION_ALERT_CHANNEL
+The channel to receive alerts when any nation in the game deletes
+
+**Arguments:**
+
+`<channel>` - [MessageChannel](arguments#messagechannel)
+A discord channel name or mention
+
+**Permission:**
+- [Role(ADMIN)](permissions#role)
+
+---
+
+## /settings_orbis_alerts ESCALATION_ALERTS
+The #channel to receive alerts for war escalation alerts in orbis
+
+**Arguments:**
+
+`<channel>` - [MessageChannel](arguments#messagechannel)
+A discord channel name or mention
+
+**Permission:**
+- [Role(ADMIN)](permissions#role)
+
+---
+
+## /settings_orbis_alerts REPORT_ALERT_CHANNEL
+The channel to receive alerts when any nation or user is reported to the bot
+See </report add:1283177442722316288>
+
+**Arguments:**
+
+`<channel>` - [MessageChannel](arguments#messagechannel)
+A discord channel name or mention
+
+**Permission:**
+- [Role(ADMIN)](permissions#role)
+
+---
+
+## /settings_orbis_alerts REROLL_ALERT_CHANNEL
+The #channel to receive alerts for nation rerolls
+
+**Arguments:**
+
+`<channel>` - [MessageChannel](arguments#messagechannel)
+A discord channel name or mention
+
+**Permission:**
+- [Role(ADMIN)](permissions#role)
+
+---
+
+## /settings_protection_alerts ENEMY_ALERT_CHANNEL
+The #channel to receive alerts when an enemy nation leaves beige
+Requirements for receiving alerts:
+- Must have the `ENEMY_ALERT` or `ENEMY_ALERT_OFFLINE` role
+- Be in range (score)
+- active in the past 24h- Have a free offensive war slot
+- Have at least 70% of the target's military
+- Are online, away, or DND on discord, or have the `ENEMY_ALERT_OFFLINE` role
+
+**Arguments:**
+
+`<channel>` - [MessageChannel](arguments#messagechannel)
+A discord channel name or mention
+
+**Permission:**
+- [Role(ADMIN)](permissions#role)
+
+---
+
+## /settings_protection_alerts ENEMY_ALERT_CHANNEL_MODE
+The mode for the enemy alert channel to determine what alerts are posted and who is pinged
+Options:
+- PING_USERS_IN_RANGE
+- PING_ROLE_IN_RANGE
+- PING_ROLE_ALL
+
+**Arguments:**
+
+`<mode>` - [EnemyAlertChannelMode](arguments#enemyalertchannelmode)
+An alert mode for the ENEMY_ALERT_CHANNEL when enemies leave beige
+
+**Permission:**
+- [Role(ADMIN)](permissions#role)
+
+---
+
+## /settings_protection_alerts ENEMY_ALERT_FILTER
+A filter for enemies to alert on when they leave beige
+Defaults to `#active_m<7200` (active in the past 5 days)
+
+**Arguments:**
+
+`<filter>` - [NationFilter](arguments#nationfilter)
+A comma separated list of filters (can include nations and alliances)
 
 **Permission:**
 - [Role(ADMIN)](permissions#role)
@@ -5199,6 +5160,31 @@ For shorthand, use a comma when specifying the sheet tab e.g. `sheet:ID,TAB_NAME
 
 ---
 
+## /sheets_ia NationSheet
+A sheet of nations stats with customizable columns
+See <https://github.com/xdnw/diplocutus/wiki/nation_placeholders> for a list of placeholders
+
+**Arguments:**
+
+`<nations>` - [NationList](arguments#nationlist)
+A comma separated list of nations, alliances and filters
+`<columns>` - [List&lt;String&gt;\[TextArea\]](arguments#liststringtextarea)
+A space separated list of columns to use in the sheet
+Can include NationAttribute as placeholders in columns
+All NationAttribute placeholders must be surrounded by {} e.g. {nation}
+(Multiple words or text separated by spaces
+Use quotes for multi-word arguments)
+`[-t snapshotTime]` - [Long\[Timestamp\]](arguments#longtimestamp)
+A unix timestamp, a DMY date or a time difference that will resolve to a timestamp from the current date
+`[-s sheet]` - [SpreadSheet](arguments#spreadsheet)
+A google spreadsheet id or url
+For shorthand, use a comma when specifying the sheet tab e.g. `sheet:ID,TAB_NAME`For a url, append `#gid=1234` or `#tab=tabName` to specify the id of the tab to use
+
+**Permission:**
+- [Role(MILCOM/ECON/INTERNAL_AFFAIRS, any)](permissions#role)
+
+---
+
 ## /sheets_ia activity_date
 Generate a sheet of nation login activity from a nation id over a timeframe
 The sheet columns are the dates with the values being either 1 or 0 for logging in or not
@@ -5294,6 +5280,23 @@ For shorthand, use a comma when specifying the sheet tab e.g. `sheet:ID,TAB_NAME
 
 ---
 
+## /stats_other recruitmentRankings
+`This command is public`
+
+Rank alliances by their new members over a timeframe
+
+**Arguments:**
+
+`<cutoff>` - [long\[Timestamp\]](arguments#longtimestamp)
+Date to start from
+(A unix timestamp, a DMY date or a time difference that will resolve to a timestamp from the current date)
+`[topX=80]` - [int](arguments#int)
+Top X alliances to show in the ranking
+(A whole number)
+`[-u uploadFile]` - [boolean](arguments#boolean)
+
+---
+
 ## /stats_war warRanking
 `This command is public`
 
@@ -5386,21 +5389,6 @@ Show total value in a resource instead of money
 
 ---
 
-## /treaty list
-`This command is public`
-
-List the treaties of the provided alliances
-Note: If you have the FORIEGN_AFFAIRS role you can view the pending treaties of your own alliance from its guild
-
-**Arguments:**
-
-`<alliances>` - [Set&lt;DBAlliance&gt;](arguments#setdballiance)
-A comma separated list of alliances
-`[treatyFilter]` - [Predicate&lt;Treaty&gt;](arguments#predicatetreaty)
-A treaty between two alliances
-
----
-
 ## /unregister
 `This command is public`
 
@@ -5486,6 +5474,18 @@ Only list targets within range of ALL attackers
 
 **Permission:**
 - [Role(MEMBER)](permissions#role)
+
+---
+
+## /war info
+`This command is public`
+
+Show war info for a nation
+
+**Arguments:**
+
+`<nation>` - [DBNation](arguments#dbnation)
+nation id, name or url
 
 ---
 
