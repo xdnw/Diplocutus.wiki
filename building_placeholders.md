@@ -99,16 +99,6 @@ Get the jobs per level of the building
 
 ---
 
-## \#getLevel - [int](arguments#int)
-`This command is public`
-
-Get the level of the building
-
-`This command has no arguments`
-
-
----
-
 ## \#getName - [String](arguments#String)
 `This command is public`
 
@@ -159,6 +149,16 @@ A comma separated list of resources and their amounts
 `This command is public`
 
 Get the scale factor of the building
+
+`This command has no arguments`
+
+
+---
+
+## \#getTechLevel - [int](arguments#int)
+`This command is public`
+
+Get the level of the building
 
 `This command has no arguments`
 

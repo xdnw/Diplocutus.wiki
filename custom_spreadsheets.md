@@ -69,6 +69,8 @@ See a page below for syntax and a list of supported filters
 - [nationoralliance](nationoralliance_placeholders)
 - [project](project_placeholders)
 - [resourcetype](resourcetype_placeholders)
+- [technology](technology_placeholders)
+- [timedpolicy](timedpolicy_placeholders)
 - [treaty](treaty_placeholders)
 - [treatytype](treatytype_placeholders)
 - [user](user_placeholders)

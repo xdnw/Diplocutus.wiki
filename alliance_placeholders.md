@@ -145,6 +145,16 @@ Defensive wars
 
 ---
 
+## \#getExpectedWars - [int](arguments#int)
+`This command is public`
+
+Total number of active wars
+
+`This command has no arguments`
+
+
+---
+
 ## \#getId - [int](arguments#int)
 `This command is public`
 
@@ -235,6 +245,16 @@ A comma separated list of resources and their amounts
 
 ---
 
+## \#getRevenue - [Map\<ResourceType,Double\>](arguments#Map\<ResourceType,Double\>)
+`This command is public`
+
+Alliance revenue
+
+`This command has no arguments`
+
+
+---
+
 ## \#getScore - [double](arguments#double)
 `This command is public`
 
@@ -244,6 +264,16 @@ A comma separated list of resources and their amounts
 
 `[filter]` - [NationFilter](arguments#nationfilter)
 A comma separated list of filters (can include nations and alliances)
+
+---
+
+## \#getSheetUrl - [String](arguments#String)
+`This command is public`
+
+Google sheet named url
+
+`This command has no arguments`
+
 
 ---
 

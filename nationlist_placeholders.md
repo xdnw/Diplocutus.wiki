@@ -92,3 +92,13 @@ Gets the total resource value for a map of resources
 A comma separated list of resources and their amounts
 
 ---
+
+## \#getRevenue - [Map\<ResourceType,Double\>](arguments#Map\<ResourceType,Double\>)
+`This command is public`
+
+`No description provided`
+
+`This command has no arguments`
+
+
+---

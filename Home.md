@@ -146,6 +146,8 @@ Used in commands to filter a selection, or as placeholders for sheets or message
 - [nationoralliance_placeholders](../wiki/nationoralliance_placeholders)
 - [project_placeholders](../wiki/project_placeholders)
 - [resourcetype_placeholders](../wiki/resourcetype_placeholders)
+- [technology_placeholders](../wiki/technology_placeholders)
+- [timedpolicy_placeholders](../wiki/timedpolicy_placeholders)
 - [treaty_placeholders](../wiki/treaty_placeholders)
 - [treatytype_placeholders](../wiki/treatytype_placeholders)
 - [user_placeholders](../wiki/user_placeholders)

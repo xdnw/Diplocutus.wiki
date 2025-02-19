@@ -52,15 +52,6 @@ Your browser may cache site data. To disable caching in chrome:
 
 Use `*` for arguments accepting `Set<Conflict>` to specify ALL featured conflicts
 
-| :books:  Bulk import conflict data from multiple sources... |
-|-|
-
-<details><summary><bold><kbd>/conflict sync multiple_sources</kbd><br></bold></summary><p>Bulk import conflict data from multiple sources<br />Including ctowned, wiki, graph data, alliance names or ALL<br />This does not push the data to the site unless <code>all</code> is used</p><p><strong>Arguments:</strong></p><p><code>[-c ctowned]</code> - <a href="arguments#boolean">boolean</a><br /><code>[-g graphData]</code> - <a href="arguments#setconflict">Set<Conflict></a><br />The name of a stored conflict between two coalitions<br /><code>[-s all]</code> - <a href="arguments#boolean">boolean</a></p>
-
----
-
-</details>
-
 | :books:  Recalculate the table data for a set of conflicts... |
 |-|
 
@@ -103,7 +94,7 @@ Use `*` for arguments accepting `Set<Conflict>` to specify ALL featured conflict
 
 ### Start/End date
 
-You may need to run `/conflict sync website conflicts:  upload_graph: true reinitialize_wars: true` after changing the start/end date
+You may need to run `/conflict sync website conflicts:  reinitialize_wars: true` after changing the start/end date
 
 | :books:  Set the start date for a conflict... |
 |-|
@@ -125,7 +116,7 @@ You may need to run `/conflict sync website conflicts:  upload_graph: true reini
 
 ### Add/Remove Alliance from a conflict
 
-You may need to run `/conflict sync website conflicts:  upload_graph: true reinitialize_wars: true` after changing the belligerents
+You may need to run `/conflict sync website conflicts:  reinitialize_wars: true` after changing the belligerents
 
 | :books:  Add a set of alliances to a conflict... |
 |-|
@@ -149,7 +140,7 @@ You may need to run `/conflict sync website conflicts:  upload_graph: true reini
 
 Use `-1` for the start/end date to match the conflict start/end date
 
-You may need to run `/conflict sync website conflicts:  upload_graph: true reinitialize_wars: true` after changing the start/end date
+You may need to run `/conflict sync website conflicts:  reinitialize_wars: true` after changing the start/end date
 
 `/conflict edit start conflict: <conflict> time: <time> alliance: <alliance>`
 
@@ -212,7 +203,7 @@ If `includeGraphs` is false, the graph pages will not be updated
 
 ### Updating ALL conflicts
 
-`/conflict sync website conflicts: * upload_graph: true`
+`/conflict sync website conflicts: *`
 
 ### Updating a specific conflict
 
@@ -220,7 +211,7 @@ The conflict ID is in the conflict URL
 
 Set `reinitialize_wars` or `reinitialize_graphs` to fully recalculate table and graph data before uploading
 
-`/conflict sync website conflicts: 1234 upload_graph: true`
+`/conflict sync website conflicts: 1234`
 
 # Filtering Featured Conflicts
 

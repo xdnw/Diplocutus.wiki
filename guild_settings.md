@@ -148,7 +148,7 @@ category: `FOREIGN_AFFAIRS`
 
 Desc:
 ```
-The name or id of the CATEGORY you would like embassy channels created in (for </embassy:1283177442806333463>)
+The name or id of the CATEGORY you would like embassy channels created in (for </embassy:1334801695330275341>)
 ```
 
 commands:
@@ -558,7 +558,7 @@ category: `GAME_ALERTS`
 Desc:
 ```
 The #channel to receive alerts when multiple 5+ members leave an alliance
-See also: </settings_game_alerts alliance_exodus_top_x:1283177442340638739>
+See also: </settings_game_alerts alliance_exodus_top_x:1334801695024091164>
 ```
 
 commands:
@@ -599,7 +599,7 @@ category: `GAME_ALERTS`
 Desc:
 ```
 The channel to receive alerts when any nation or user is reported to the bot
-See </report add:1283177442722316288>
+See </report add:1334801695112167466>
 ```
 
 commands:
@@ -741,6 +741,44 @@ commands:
 
 ---
 
+### `GRANT_REQUEST_ALERTS`
+type: `MessageChannel`
+
+category: `BANK_INFO`
+
+Desc:
+```
+The #channel to receive alerts for grant requests
+`ECON` are pinged for grant requests
+`/role setalias locutusrole: ECON discordrole: `
+```
+
+commands:
+- `/settings_bank_info grant_request_alerts`
+
+
+
+---
+
+### `LOAN_REQUEST_ALERTS`
+type: `MessageChannel`
+
+category: `BANK_INFO`
+
+Desc:
+```
+The #channel to receive alerts for loan requests
+`ECON` are pinged for loan requests
+`/role setalias locutusrole: ECON discordrole: `
+```
+
+commands:
+- `/settings_bank_info loan_request_alerts`
+
+
+
+---
+
 ### `WITHDRAW_ALERT_CHANNEL`
 type: `MessageChannel`
 
@@ -838,6 +876,23 @@ commands:
 
 ---
 
+### `WARCHEST_PER_INFRA`
+type: `Map<ResourceType, Double>`
+
+category: `AUDIT`
+
+Desc:
+```
+Amount of warchest to recommend per infra in form `{fuel=1.0}`
+```
+
+commands:
+- `/settings_audit warchest_per_infra`
+
+
+
+---
+
 ## Category ROLE
 
 ### `ASSIGNABLE_ROLES`
@@ -847,7 +902,7 @@ category: `ROLE`
 
 Desc:
 ```
-Map roles that can be assigned (or removed). See </self create:1283177442533441543> </role removeassignablerole:1283177442533441545> </self add:1283177442533441543> </self remove:1283177442533441543>
+Map roles that can be assigned (or removed). See </self create:1334801695112167463> </role removeassignablerole:1334801695112167465> </self add:1334801695112167463> </self remove:1334801695112167463>
 ```
 
 commands:
@@ -866,7 +921,7 @@ category: `ROLE`
 Desc:
 ```
 Options: { FALSE,LEADER,NATION,DISCORD,NICKNAME }
-See also: </role clearnicks:1283177442533441545>
+See also: </role clearnicks:1334801695112167465>
 ```
 
 commands:
@@ -886,9 +941,9 @@ Desc:
 Options: { FALSE,ALL,ALLIES }
 See also:
 - `/coalition create coalitionname: MASKED_ALLIANCES`
-- </role clearallianceroles:1283177442533441545>
-- </settings_role autorole_members:1283177442340638734>
-- </settings_role autorole_top_x:1283177442340638734>
+- </role clearallianceroles:1334801695112167465>
+- </settings_role autorole_members:1334801695024091160>
+- </settings_role autorole_top_x:1334801695024091160>
 ```
 
 commands:
@@ -1005,7 +1060,7 @@ In the form:
 ```
 Use `*` as the filter to match all nations.
 Only alliance members can be given roles
-Use </role autoassign:1283177442533441545> to auto assign
+Use </role autoassign:1334801695112167465> to auto assign
 ```
 
 commands:
@@ -1025,7 +1080,7 @@ category: `INTERVIEW`
 
 Desc:
 ```
-The name or id of the CATEGORY you would like </channel close current:1283177442806333470> to move channels to
+The name or id of the CATEGORY you would like </channel close current:1334801695435128833> to move channels to
 ```
 
 commands:
@@ -1087,7 +1142,7 @@ commands:
 - `/settings_artificial_intelligence enable_github_copilot`
 
 requirements:
-- function:No valid alliance is setup (see: </settings_default registeralliance:1283177442533441537>)
+- function:No valid alliance is setup (see: </settings_default registeralliance:1334801695112167457>)
 
 
 

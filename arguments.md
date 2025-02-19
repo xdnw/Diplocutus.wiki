@@ -205,6 +205,12 @@ Examples:
 - 189573
 - https://diplomacyandstrife.com/nation/2163
 ---
+## DBWar
+A war id or url
+
+Examples:
+- https://diplomacyandstrife.com/war/1234
+---
 ## DepositType
 A note to use for a bank transfer
 
@@ -420,6 +426,12 @@ In the form `505X` where `X` is any military building
 
 `No examples provided`
 
+---
+## Map\<[Building](#Building),[Integer](#Integer)\>
+A comma separated list of buildings and their amounts
+
+Examples:
+- {subway=12,commercial_district=56}
 ---
 ## Map\<[MilitaryUnit](#MilitaryUnit),[Long](#Long)\>
 A comma separated list of units and their amounts
@@ -841,6 +853,18 @@ A game resource
 `No examples provided`
 
 ---
+## Predicate\<[Technology](#Technology)\>
+A Technology
+
+`No examples provided`
+
+---
+## Predicate\<[TimedPolicy](#TimedPolicy)\>
+A timed policy
+
+`No examples provided`
+
+---
 ## Predicate\<[Treaty](#Treaty)\>
 A treaty between two alliances
 
@@ -1014,6 +1038,8 @@ Options:
 - **MAIL: `Can use mail commands`**
 - **AI_COMMAND_ACCESS: `Access to AI commands on the discord server`**
 - **ESPIONAGE_ALERTS: `Role to receive pings when an alliance member gets spied`**
+- **BLITZ_PARTICIPANT: `Opt in to blitz participation (clear this regularly)`**
+- **BLITZ_PARTICIPANT_OPT_OUT: `Opt in to blitz participation (clear this regularly)`**
 ---
 ## SelectionAlias
 A selection alias name that has been created in this guild
@@ -1205,6 +1231,18 @@ A comma separated list of spreadsheets
 ---
 ## Set\<[String](#String)\>\[WikiCategory\]
 A comma separated list of wiki categories
+
+`No examples provided`
+
+---
+## Set\<[Technology](#Technology)\>
+A Technology
+
+`No examples provided`
+
+---
+## Set\<[TimedPolicy](#TimedPolicy)\>
+A timed policy
 
 `No examples provided`
 
@@ -1404,6 +1442,55 @@ A discord guild channel name or mention
 Examples:
 - #channel
 ---
+## TimedPolicy
+A timed policy
+
+Options:
+- **TEMPORARY_TAX_INCREASE**
+- **EMERGENCY_CONSCRIPTION**
+- **FUND_RESEARCH_PROJECT**
+- **REQUIRE_FACTORY_OVERTIME**
+- **REQUIRE_MINE_OVERTIME**
+- **PRIORITIZE_MAJOR_PROJECTS**
+- **PRIORITIZE_NEW_DEVELOPMENT**
+- **PRIORITIZE_LAND_ACQUISITION**
+- **PRIORITIZE_RECONSTRUCTION**
+- **FUND_LAND_PURCHASE**
+- **FUND_NEW_DEVELOPMENT**
+- **PURCHASE_FOREIGN_TECHNOLOGY**
+- **IMPORT_MINERALS**
+- **CONTRACT_FOREIGN_FACTORIES**
+- **IMPORT_URANIUM**
+- **IMPORT_RARE_METALS**
+- **ARCHAEOLOGY_SURVEY**
+- **GEOLOGICAL_SURVEY**
+- **EXPEDITE_PROJECTS**
+- **RENEGOTIATE_BUDGET**
+- **HOST_PRESS_CONFERENCE**
+- **BROADCAST_PROPAGANDA**
+- **LEASE_RESOURCE_AREA**
+- **DISMANTLE_PRECURSOR_SITE**
+- **FOREIGN_INVESTMENT_AGREEMENT**
+- **IMPORT_FUEL**
+- **VR_PROPAGANDA**
+- **EXPAND_NATION_PARKS**
+- **RESEARCH_BUDGET**
+- **EDUCATION_BUDGET**
+- **TRANSPORTATION_BUDGET**
+- **POWER_BUDGET**
+- **WELFARE_BUDGET**
+- **MILITARY_BUDGET**
+- **BUSINESS_SUBSIDIZATION**
+- **FUEL_EXTRACTION_SUBSIDIZATION**
+- **MINING_SUBSIDIZATION**
+- **FACTORY_SUBSIDIZATION**
+- **RESEARCH_LAB_SUBSIDIZATION**
+- **INFRASTRUCTURE_BUDGET**
+- **LAND_RECLAMATION_BUDGET**
+- **PROJECT_BUDGET**
+- **ESPIONAGE_BUDGET**
+- **DIRECT_OPERATIONS**
+---
 ## TransferSheet
 A google spreadsheet id or url. Must have a `nation` or `leader` column as well as the names of each resource
 
@@ -1424,6 +1511,7 @@ An in-game treaty type
 Options:
 - **NONE**
 - **MDPAP**
+- **MDAP**
 - **MDOAP**
 - **MNDAP**
 - **MNDOAP**
@@ -1590,6 +1678,30 @@ A game resource
 ---
 ## TypedFunction\<[ResourceType](#ResourceType),[String](#String)\>
 A game resource
+
+`No examples provided`
+
+---
+## TypedFunction\<[Technology](#Technology),[Double](#Double)\>
+A Technology
+
+`No examples provided`
+
+---
+## TypedFunction\<[Technology](#Technology),[String](#String)\>
+A Technology
+
+`No examples provided`
+
+---
+## TypedFunction\<[TimedPolicy](#TimedPolicy),[Double](#Double)\>
+A timed policy
+
+`No examples provided`
+
+---
+## TypedFunction\<[TimedPolicy](#TimedPolicy),[String](#String)\>
+A timed policy
 
 `No examples provided`
 

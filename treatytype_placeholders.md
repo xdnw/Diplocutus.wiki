@@ -46,7 +46,7 @@ When the return type is boolean (true/false), it will be resolved to either 1 or
 
 ### treatytype Selectors
 - `TREATYTYPE`: One of the entity values
-Example: `NONE`, `MDPAP`, `MDOAP`, `MNDAP`, `MNDOAP`, `MDP`, `MNDP`, `PROTECTORATE`, `ODOAP`, `ODP`, `PIAT`, `TOA`, `NAP`
+Example: `NONE`, `MDPAP`, `MDAP`, `MDOAP`, `MNDAP`, `MNDOAP`, `MDP`, `MNDP`, `PROTECTORATE`, `ODOAP`, `ODP`, `PIAT`, `TOA`, `NAP`
 
 
 ### Sheet Columns

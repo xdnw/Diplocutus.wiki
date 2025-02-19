@@ -19,7 +19,7 @@ This allows you to use nation related commands.
 
 `/register`
 
-<details><summary><bold><kbd>/register</kbd><br></bold></summary><p>Register your discord user with your Diplomacy and Strife nation.</p><p><strong>Arguments:</strong></p><p><code>&lt;nation&gt;</code> - <a href="arguments#dbnation">DBNation</a><br />nation id, name or url</p>
+<details><summary><bold><kbd>/register</kbd><br></bold></summary><p>Register your discord user with your Diplomacy and Strife nation.</p><p><strong>Arguments:</strong></p><p><code>&lt;nation&gt;</code> - <a href="arguments#dbnation">DBNation</a><br />nation id, name or url<br /><code>[user]</code> - <a href="arguments#user">User</a><br />A discord user mention, or if a nation name, id or url if they are registered</p>
 
 ---
 
@@ -103,6 +103,8 @@ Here is a list of all the roles:
 - `MAIL`  | requires setting `API_KEY` - Can use mail commands
 - `AI_COMMAND_ACCESS`  - Access to AI commands on the discord server
 - `ESPIONAGE_ALERTS`  | requires setting `DEFENSE_WAR_CHANNEL` - Role to receive pings when an alliance member gets spied
+- `BLITZ_PARTICIPANT`  | requires setting `ALLIANCE_ID` - Opt in to blitz participation (clear this regularly)
+- `BLITZ_PARTICIPANT_OPT_OUT`  | requires setting `ALLIANCE_ID` - Opt in to blitz participation (clear this regularly)
 
 
 # Remove a role alias

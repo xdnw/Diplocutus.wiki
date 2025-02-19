@@ -26,7 +26,7 @@ Have an alliance set OR delegate to a server with an alliance OR set the `allies
 | :books:  Options: { FALSE,LEADER,NATION,DISCORD,NICKNAME }... |
 |-|
 
-<details><summary><bold><kbd>/settings_role autonick</kbd><br></bold></summary><p>Options: { FALSE,LEADER,NATION,DISCORD,NICKNAME }<br />See also: &lt;/role clearnicks:1283177442533441545&gt;</p><p><strong>Arguments:</strong></p><p><code>&lt;mode&gt;</code> - <a href="arguments#autonickoption">AutoNickOption</a><br />Mode for automatically giving discord nicknames</p>
+<details><summary><bold><kbd>/settings_role autonick</kbd><br></bold></summary><p>Options: { FALSE,LEADER,NATION,DISCORD,NICKNAME }<br />See also: &lt;/role clearnicks:1334801695112167465&gt;</p><p><strong>Arguments:</strong></p><p><code>&lt;mode&gt;</code> - <a href="arguments#autonickoption">AutoNickOption</a><br />Mode for automatically giving discord nicknames</p>
 
 ---
 
@@ -158,7 +158,7 @@ Use `/role autoassign` to auto assign
 | :books:  Auto assign roles based on conditions... |
 |-|
 
-<details><summary><bold><kbd>/settings_role addconditionalrole</kbd><br></bold></summary><p>Auto assign roles based on conditions<br />See: <a href="https://github.com/xdnw/diplocutus/wiki/nation_placeholders"><a href="https://github.com/xdnw/diplocutus/wiki/nation_placeholders">https://github.com/xdnw/diplocutus/wiki/nation_placeholders</a></a><br />Accepts a list of filters to a role.<br />In the form:</p><pre>#land<10:@someRole<br>#land>=10:@otherRole<br></pre><p>Use <code>*</code> as the filter to match all nations.<br />Only alliance members can be given roles<br />Use &lt;/role autoassign:1283177442533441545&gt; to auto assign</p><p><strong>Arguments:</strong></p><p><code>&lt;filter&gt;</code> - <a href="arguments#nationfilter">NationFilter</a><br />A comma separated list of filters (can include nations and alliances)<br /><code>&lt;role&gt;</code> - <a href="arguments#role">Role</a><br />A discord role name or mention</p>
+<details><summary><bold><kbd>/settings_role addconditionalrole</kbd><br></bold></summary><p>Auto assign roles based on conditions<br />See: <a href="https://github.com/xdnw/diplocutus/wiki/nation_placeholders"><a href="https://github.com/xdnw/diplocutus/wiki/nation_placeholders">https://github.com/xdnw/diplocutus/wiki/nation_placeholders</a></a><br />Accepts a list of filters to a role.<br />In the form:</p><pre>#land<10:@someRole<br>#land>=10:@otherRole<br></pre><p>Use <code>*</code> as the filter to match all nations.<br />Only alliance members can be given roles<br />Use &lt;/role autoassign:1334801695112167465&gt; to auto assign</p><p><strong>Arguments:</strong></p><p><code>&lt;filter&gt;</code> - <a href="arguments#nationfilter">NationFilter</a><br />A comma separated list of filters (can include nations and alliances)<br /><code>&lt;role&gt;</code> - <a href="arguments#role">Role</a><br />A discord role name or mention</p>
 
 ---
 

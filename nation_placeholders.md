@@ -90,6 +90,16 @@ A google sheet url with one of the following columns is accepted: `nation`, `lea
 ---
 
 
+## \#active_m - [int](arguments#int)
+`This command is public`
+
+`No description provided`
+
+`This command has no arguments`
+
+
+---
+
 ## \#allianceSeniority - [double](arguments#double)
 `This command is public`
 
@@ -535,6 +545,29 @@ An audit type
 
 ---
 
+## \#getBaseIndex - [double](arguments#double)
+`This command is public`
+
+War index without infra, land and tech modifiers
+
+`This command has no arguments`
+
+
+---
+
+## \#getBuilding - [int](arguments#int)
+`This command is public`
+
+Get number of a project or investment
+
+**Arguments:**
+
+`<building>` - [Building](arguments#building)
+A city building type
+`[-e includeEffects]` - [boolean](arguments#boolean)
+
+---
+
 ## \#getCashOutput - [double](arguments#double)
 `This command is public`
 
@@ -677,6 +710,16 @@ Estimated combined strength of the enemies its fighting
 
 ---
 
+## \#getExpectedWars - [int](arguments#int)
+`This command is public`
+
+Number of active offensive and defensive wars based on api
+
+`This command has no arguments`
+
+
+---
+
 ## \#getFighting - [int](arguments#int)
 `This command is public`
 
@@ -776,6 +819,18 @@ Maximum offensive war slots
 
 `This command has no arguments`
 
+
+---
+
+## \#getMilitary - [int](arguments#int)
+`This command is public`
+
+Get the amount of a military unit
+
+**Arguments:**
+
+`<unit>` - [MilitaryUnit](arguments#militaryunit)
+Military unit name
 
 ---
 
@@ -1031,6 +1086,18 @@ Game turns left on the beige color bloc
 
 ---
 
+## \#getQuality - [double](arguments#double)
+`This command is public`
+
+Get the production quality of a military unit
+
+**Arguments:**
+
+`<unit>` - [MilitaryUnit](arguments#militaryunit)
+Military unit name
+
+---
+
 ## \#getRareMetalOutput - [double](arguments#double)
 `This command is public`
 
@@ -1077,7 +1144,7 @@ A comma separated list of resources and their amounts
 
 ---
 
-## \#getRevenue - [double\[\]](arguments#double\[\])
+## \#getRevenue - [Map\<ResourceType,Double\>](arguments#Map\<ResourceType,Double\>)
 `This command is public`
 
 `No description provided`
@@ -1107,10 +1174,30 @@ Nation Score (ns)
 
 ---
 
+## \#getSheetUrl - [String](arguments#String)
+`This command is public`
+
+Google sheet named url
+
+`This command has no arguments`
+
+
+---
+
 ## \#getStabilityIndex - [double](arguments#double)
 `This command is public`
 
 Stability index
+
+`This command has no arguments`
+
+
+---
+
+## \#getStrength - [double](arguments#double)
+`This command is public`
+
+Estimate strength from base index and infra / 12
 
 `This command has no arguments`
 

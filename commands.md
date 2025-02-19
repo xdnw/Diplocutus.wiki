@@ -268,32 +268,18 @@ nation id, name or url
 
 ---
 
-## /alliance departures
+## /alliance cost
 `This command is public`
 
-List the alliance rank changes of a nation or alliance members
+Get the value of nations including their cities, projects and units
 
 **Arguments:**
 
-`<nationOrAlliance>` - [NationOrAlliance](arguments#nationoralliance)
-A nation or alliance name, url or id. Prefix with `AA:` or `nation:` to avoid ambiguity if there exists both by the same name or id
-`[time]` - [Long\[Timestamp\]](arguments#longtimestamp)
-Date to start from
-(A unix timestamp, a DMY date or a time difference that will resolve to a timestamp from the current date)
-`[filter]` - [NationList](arguments#nationlist)
-Only include these nations
-(A comma separated list of nations, alliances and filters)
-`[-a ignoreInactives]` - [boolean](arguments#boolean)
-Ignore inactive nations (7 days)
-`[-v ignoreVM]` - [boolean](arguments#boolean)
-Ignore nations in vacation mode
-`[-m ignoreMembers]` - [boolean](arguments#boolean)
-Ignore nations currently a member of an alliance
-`[-i listIds]` - [boolean](arguments#boolean)
-Attach a list of all nation ids found
-`[-s sheet]` - [SpreadSheet](arguments#spreadsheet)
-A google spreadsheet id or url
-For shorthand, use a comma when specifying the sheet tab e.g. `sheet:ID,TAB_NAME`For a url, append `#gid=1234` or `#tab=tabName` to specify the id of the tab to use
+`<nations>` - [NationList](arguments#nationlist)
+A comma separated list of nations, alliances and filters
+`[-u update]` - [boolean](arguments#boolean)
+`[-s snapshotDate]` - [Long\[Timestamp\]](arguments#longtimestamp)
+A unix timestamp, a DMY date or a time difference that will resolve to a timestamp from the current date
 
 ---
 
@@ -310,18 +296,19 @@ A whole number
 
 ---
 
-## /alliance revenue
+## /alliance stats attribute_ranking
 `This command is public`
 
-Get the revenue of nations or alliances
-Equilibrium taxrate is where the value of raws consumed matches the value taxed
+Rank alliances by an alliance attribute
 
 **Arguments:**
 
-`<nations>` - [NationList](arguments#nationlist)
-A comma separated list of nations, alliances and filters
-`[-s snapshotDate]` - [Long\[Timestamp\]](arguments#longtimestamp)
-A unix timestamp, a DMY date or a time difference that will resolve to a timestamp from the current date
+`<alliances>` - [Set&lt;DBAlliance&gt;](arguments#setdballiance)
+A comma separated list of alliances
+`<attribute>` - [TypedFunction&lt;DBAlliance, Double&gt;](arguments#typedfunctiondballiance-double)
+<https://github.com/xdnw/diplocutus/wiki/alliance_placeholders>
+`[-r reverseOrder]` - [boolean](arguments#boolean)
+`[-f uploadFile]` - [boolean](arguments#boolean)
 
 ---
 
@@ -337,17 +324,96 @@ An alliance name id or url
 
 ---
 
-## /alliance stockpile
-View the resources in a nation or alliance
+## /alliance stats metric_by_turn
+`This command is public`
+
+Graph the metric over time for a coalition
 
 **Arguments:**
 
-`<nationOrAlliance>` - [NationOrAlliance](arguments#nationoralliance)
-A nation or alliance name, url or id. Prefix with `AA:` or `nation:` to avoid ambiguity if there exists both by the same name or id
+`<metric>` - [AllianceMetric](arguments#alliancemetric)
+A Bot metric for alliances
+`<coalition>` - [Set&lt;DBAlliance&gt;](arguments#setdballiance)
+A comma separated list of alliances
+`<time>` - [long\[Timestamp\]](arguments#longtimestamp)
+Date to start from
+(A unix timestamp, a DMY date or a time difference that will resolve to a timestamp from the current date)
+`[-j attachJson]` - [boolean](arguments#boolean)
+`[-c attachCsv]` - [boolean](arguments#boolean)
 
-**Permission:**
-- [Role(MEMBER)](permissions#role)
-- [IsAlliance](permissions#isalliance)
+---
+
+## /alliance stats metrics_ab
+`This command is public`
+
+Graph an alliance metric over time for two coalitions
+
+**Arguments:**
+
+`<metric>` - [AllianceMetric](arguments#alliancemetric)
+A Bot metric for alliances
+`<coalition1>` - [Set&lt;DBAlliance&gt;](arguments#setdballiance)
+A comma separated list of alliances
+`<coalition2>` - [Set&lt;DBAlliance&gt;](arguments#setdballiance)
+`<time>` - [long\[Timestamp\]](arguments#longtimestamp)
+Date to start from
+(A unix timestamp, a DMY date or a time difference that will resolve to a timestamp from the current date)
+`[-j attachJson]` - [boolean](arguments#boolean)
+`[-c attachCsv]` - [boolean](arguments#boolean)
+
+---
+
+## /alliance stats metrics_by_turn
+`This command is public`
+
+Compare the metric over time between multiple alliances
+
+**Arguments:**
+
+`<metric>` - [AllianceMetric](arguments#alliancemetric)
+A Bot metric for alliances
+`<alliances>` - [Set&lt;DBAlliance&gt;](arguments#setdballiance)
+A comma separated list of alliances
+`<time>` - [long\[Timestamp\]](arguments#longtimestamp)
+Date to start from
+(A unix timestamp, a DMY date or a time difference that will resolve to a timestamp from the current date)
+`[-j attachJson]` - [boolean](arguments#boolean)
+`[-c attachCsv]` - [boolean](arguments#boolean)
+
+---
+
+## /alliance stats ranking
+`This command is public`
+
+Rank alliances by a metric
+
+**Arguments:**
+
+`<alliances>` - [Set&lt;DBAlliance&gt;](arguments#setdballiance)
+A comma separated list of alliances
+`<metric>` - [AllianceMetric](arguments#alliancemetric)
+A Bot metric for alliances
+`[-r reverseOrder]` - [boolean](arguments#boolean)
+`[-f uploadFile]` - [boolean](arguments#boolean)
+
+---
+
+## /alliance stats ranking_time
+`This command is public`
+
+Rank alliances by a metric over a specified time period
+
+**Arguments:**
+
+`<alliances>` - [Set&lt;DBAlliance&gt;](arguments#setdballiance)
+A comma separated list of alliances
+`<metric>` - [AllianceMetric](arguments#alliancemetric)
+A Bot metric for alliances
+`<timeStart>` - [long\[Timestamp\]](arguments#longtimestamp)
+A unix timestamp, a DMY date or a time difference that will resolve to a timestamp from the current date
+`<timeEnd>` - [long\[Timestamp\]](arguments#longtimestamp)
+`[-r reverseOrder]` - [boolean](arguments#boolean)
+`[-f uploadFile]` - [boolean](arguments#boolean)
 
 ---
 
@@ -624,20 +690,6 @@ For shorthand, use a comma when specifying the sheet tab e.g. `sheet:ID,TAB_NAME
 
 ---
 
-## /build get
-Get a nations build
-
-**Arguments:**
-
-`<nation>` - [DBNation](arguments#dbnation)
-nation id, name or url
-`[-u update]` - [boolean](arguments#boolean)
-
-**Permission:**
-- [Role(MEMBER)](permissions#role)
-
----
-
 ## /building cost
 `This command is public`
 
@@ -652,6 +704,40 @@ A whole number
 `<end_amount>` - [int](arguments#int)
 `[total_slots]` - [Integer](arguments#integer)
 `[nation]` - [DBNation](arguments#dbnation)
+nation id, name or url
+`[buildingCostReduction]` - [Double](arguments#double)
+A decimal number
+`[-u force_update]` - [boolean](arguments#boolean)
+
+---
+
+## /building cost_bulk
+`This command is public`
+
+`No description provided`
+
+**Arguments:**
+
+`<buildTo>` - [Map&lt;Building, Integer&gt;](arguments#mapbuilding-integer)
+A comma separated list of buildings and their amounts
+`[total_slots]` - [Integer](arguments#integer)
+A whole number
+`[nation]` - [DBNation](arguments#dbnation)
+nation id, name or url
+`[buildingCostReduction]` - [Double](arguments#double)
+A decimal number
+`[-u force_update]` - [boolean](arguments#boolean)
+
+---
+
+## /building costs
+`This command is public`
+
+`No description provided`
+
+**Arguments:**
+
+`<nation>` - [DBNation](arguments#dbnation)
 nation id, name or url
 `[buildingCostReduction]` - [Double](arguments#double)
 A decimal number
@@ -1571,24 +1657,6 @@ A unix timestamp, a DMY date or a time difference that will resolve to a timesta
 
 ---
 
-## /conflict sync multiple_sources
-Bulk import conflict data from multiple sources
-Including ctowned, wiki, graph data, alliance names or ALL
-This does not push the data to the site unless `all` is used
-
-**Arguments:**
-
-`[-c ctowned]` - [boolean](arguments#boolean)
-`[-g graphData]` - [Set&lt;Conflict&gt;](arguments#setconflict)
-The name of a stored conflict between two coalitions
-`[-s all]` - [boolean](arguments#boolean)
-
-**Permission:**
-- [Role(MILCOM)](permissions#role)
-- [Coalition(MANAGE_CONFLICTS: `Users with MILCOM role in this coalition can manage the featured conflicts`)](permissions#coalition)
-
----
-
 ## /conflict sync recalculate_graphs
 Recalculate the graph data for a set of conflicts
 This does not push the data to the site
@@ -1626,7 +1694,6 @@ Pushes conflict data to the AWS bucket for the website
 
 `[conflicts]` - [Set&lt;Conflict&gt;](arguments#setconflict)
 The name of a stored conflict between two coalitions
-`[-u upload_graph]` - [boolean](arguments#boolean)
 `[-w reinitialize_wars]` - [boolean](arguments#boolean)
 `[-g reinitialize_graphs]` - [boolean](arguments#boolean)
 
@@ -1739,6 +1806,38 @@ Subtract the amounts instead of add
 
 ---
 
+## /deposits check
+Displays the account balance for a nation, alliance or guild
+Balance info includes deposits, loans, grants, taxes and escrow
+
+**Arguments:**
+
+`<nationOrAllianceOrGuild>` - [NationOrAllianceOrGuild](arguments#nationorallianceorguild)
+Account to check holdings for
+(A nation or alliance name, url or id, or a guild id)
+`[-a offshores]` - [Set&lt;DBAlliance&gt;](arguments#setdballiance)
+The alliances to check transfers from
+Otherwise the guild configured ones will be used
+(A comma separated list of alliances)
+`[-c timeCutoff]` - [Long\[Timestamp\]](arguments#longtimestamp)
+Only include transfers after this time
+(A unix timestamp, a DMY date or a time difference that will resolve to a timestamp from the current date)
+`[-o ignoreInternalOffsets]` - [boolean](arguments#boolean)
+Do NOT include manual offsets in account balance
+`[-t showCategories]` - [Boolean](arguments#boolean)
+Show separate sections for taxes and deposits
+`[-d replyInDMs]` - [boolean](arguments#boolean)
+`[-e includeExpired]` - [boolean](arguments#boolean)
+Include expired transfers
+`[-i includeIgnored]` - [boolean](arguments#boolean)
+Include transfers marked as ignore
+`[-z allowCheckDeleted]` - [boolean](arguments#boolean)
+
+**Permission:**
+- [Role(MEMBER)](permissions#role)
+
+---
+
 ## /deposits flows
 Check the flow for a specific transaction note, showing the net by internal addbalance, withdrawals, and deposits
 
@@ -1767,6 +1866,101 @@ A percent (out of 100) to apply to POSITIVE resources counts in their account ba
 `<interestNegativePercent>` - [double](arguments#double)
 A percent (out of 100) to apply to NEGATIVE resources counts in their account balance
 (A decimal number)
+
+**Permission:**
+- [Role(ECON)](permissions#role)
+
+---
+
+## /deposits reset
+Resets a nations deposits to net zero (of the specific note categories)
+
+**Arguments:**
+
+`<nations>` - [NationList](arguments#nationlist)
+A comma separated list of nations, alliances and filters
+__Reset Options:__
+> `[-g ignoreGrants]` - [boolean](arguments#boolean)
+> Do NOT reset grants
+> `[-l ignoreLoans]` - [boolean](arguments#boolean)
+> Do NOT reset loans
+> `[-t ignoreTaxes]` - [boolean](arguments#boolean)
+> Do NOT reset taxes
+> `[-d ignoreBankDeposits]` - [boolean](arguments#boolean)
+> Do NOT reset deposits
+
+`[-f force]` - [boolean](arguments#boolean)
+
+**Permission:**
+- [Role(ECON)](permissions#role)
+
+---
+
+## /deposits sheet
+Get a sheet with member nations and their deposits
+Each nation's safekeep should match the total balance given by deposits commandAdd `-b` to 
+Add `-o` to not include any manual deposit offsets
+Add `-d` to not include deposits
+Add `-t` to not include taxes
+Add `-l` to not include loans
+Add `-g` to not include grants
+Add `-p` to include past depositors
+Add `-f` to force an update
+
+**Arguments:**
+
+`[nations]` - [Set&lt;DBNation&gt;](arguments#setdbnation)
+A comma separated list of nations, alliances and filters
+`[offshores]` - [Set&lt;DBAlliance&gt;](arguments#setdballiance)
+The alliances to track transfers from
+(A comma separated list of alliances)
+`[-o ignoreOffsets]` - [boolean](arguments#boolean)
+Do NOT include any manual deposit offsets
+`[-ex includeExpired]` - [boolean](arguments#boolean)
+Include ALL #expire and #decay transfers
+`[-i includeIgnored]` - [boolean](arguments#boolean)
+Include #ignore transfers
+`[-t noTaxes]` - [boolean](arguments#boolean)
+Do NOT include taxes
+`[-l noLoans]` - [boolean](arguments#boolean)
+Do NOT include loans
+`[-g noGrants]` - [boolean](arguments#boolean)
+Do NOT include grants
+`[-d noDeposits]` - [boolean](arguments#boolean)
+Do NOT include deposits
+`[-p includePastDepositors]` - [Set&lt;Integer&gt;](arguments#setinteger)
+Include past depositors
+`[-n useFlowNote]` - [DepositType](arguments#deposittype)
+Only show the flow for this note
+i.e. To only see funds marked as #TRADE
+This is for transfer flow breakdown internal, withdrawal, and deposit
+(A note to use for a bank transfer)
+`[-f force]` - [boolean](arguments#boolean)
+
+**Permission:**
+- [Role(ECON)](permissions#role)
+
+---
+
+## /deposits shift
+Bulk shift resources in a nations holdings to another note category
+
+**Arguments:**
+
+`<nation>` - [DBNation](arguments#dbnation)
+nation id, name or url
+`<from>` - [DepositType](arguments#deposittype)
+The note to change FROM
+(A note to use for a bank transfer)
+`<to>` - [DepositType](arguments#deposittype)
+The new note to use
+(A note to use for a bank transfer)
+`[expireTime]` - [Long\[Timestamp\]](arguments#longtimestamp)
+Make the funds expire
+(A unix timestamp, a DMY date or a time difference that will resolve to a timestamp from the current date)
+`[decayTime]` - [Long\[Timestamp\]](arguments#longtimestamp)
+Make the funds decay
+(A unix timestamp, a DMY date or a time difference that will resolve to a timestamp from the current date)
 
 **Permission:**
 - [Role(ECON)](permissions#role)
@@ -2404,6 +2598,23 @@ View the interview message
 
 ---
 
+## /interview recruitmentRankings
+`This command is public`
+
+Rank alliances by their new members over a timeframe
+
+**Arguments:**
+
+`<cutoff>` - [long\[Timestamp\]](arguments#longtimestamp)
+Date to start from
+(A unix timestamp, a DMY date or a time difference that will resolve to a timestamp from the current date)
+`[topX=80]` - [int](arguments#int)
+Top X alliances to show in the ranking
+(A whole number)
+`[-u uploadFile]` - [boolean](arguments#boolean)
+
+---
+
 ## /interview setReferrer
 Set yourself as the referrer for a user
 
@@ -2544,6 +2755,40 @@ For shorthand, use a comma when specifying the sheet tab e.g. `sheet:ID,TAB_NAME
 
 ---
 
+## /message targets
+Send spy or war blitz sheets to individual nations
+Blitz Sheet Columns: `nation`, `attacker 1`, `attacker 2`, `attacker 3`
+
+**Arguments:**
+
+`[blitzSheet]` - [SpreadSheet](arguments#spreadsheet)
+Url of the war blitz sheet to send
+(A google spreadsheet id or url
+For shorthand, use a comma when specifying the sheet tab e.g. `sheet:ID,TAB_NAME`For a url, append `#gid=1234` or `#tab=tabName` to specify the id of the tab to use)
+`[spySheet]` - [SpreadSheet](arguments#spreadsheet)
+Url of the spy sheet to send
+(A google spreadsheet id or url
+For shorthand, use a comma when specifying the sheet tab e.g. `sheet:ID,TAB_NAME`For a url, append `#gid=1234` or `#tab=tabName` to specify the id of the tab to use)
+`[allowedNations=*]` - [Set&lt;DBNation&gt;](arguments#setdbnation)
+What attacker nations to send to
+(A comma separated list of nations, alliances and filters)
+`[allowedEnemies]` - [Set&lt;DBNation&gt;](arguments#setdbnation)
+What defender nations to include (default: all)
+(A comma separated list of nations, alliances and filters)
+`[header=]` - [String](arguments#string)
+Text to prepend to the target instructions being sent
+(A single line of text)
+`[-b hideDefaultBlurb]` - [boolean](arguments#boolean)
+Hide the default blurb from the message
+`[-f force]` - [boolean](arguments#boolean)
+`[-l useLeader]` - [boolean](arguments#boolean)
+Parse nation leader instead of nation name
+
+**Permission:**
+- [Role(MILCOM)](permissions#role)
+
+---
+
 ## /modal create
 `This command is public`
 
@@ -2565,6 +2810,35 @@ Example: `myarg1:myvalue1 myarg2:myvalue2`
 
 ---
 
+## /nation departures
+`This command is public`
+
+List the alliance rank changes of a nation or alliance members
+
+**Arguments:**
+
+`<nationOrAlliance>` - [NationOrAlliance](arguments#nationoralliance)
+A nation or alliance name, url or id. Prefix with `AA:` or `nation:` to avoid ambiguity if there exists both by the same name or id
+`[time]` - [Long\[Timestamp\]](arguments#longtimestamp)
+Date to start from
+(A unix timestamp, a DMY date or a time difference that will resolve to a timestamp from the current date)
+`[filter]` - [NationList](arguments#nationlist)
+Only include these nations
+(A comma separated list of nations, alliances and filters)
+`[-a ignoreInactives]` - [boolean](arguments#boolean)
+Ignore inactive nations (7 days)
+`[-v ignoreVM]` - [boolean](arguments#boolean)
+Ignore nations in vacation mode
+`[-m ignoreMembers]` - [boolean](arguments#boolean)
+Ignore nations currently a member of an alliance
+`[-i listIds]` - [boolean](arguments#boolean)
+Attach a list of all nation ids found
+`[-s sheet]` - [SpreadSheet](arguments#spreadsheet)
+A google spreadsheet id or url
+For shorthand, use a comma when specifying the sheet tab e.g. `sheet:ID,TAB_NAME`For a url, append `#gid=1234` or `#tab=tabName` to specify the id of the tab to use
+
+---
+
 ## /nation development
 `No description provided`
 
@@ -2574,6 +2848,20 @@ Example: `myarg1:myvalue1 myarg2:myvalue2`
 nation id, name or url
 `[-u update]` - [boolean](arguments#boolean)
 `[-n full_numbers]` - [boolean](arguments#boolean)
+
+**Permission:**
+- [Role(MEMBER)](permissions#role)
+
+---
+
+## /nation list buildings
+Get a nations build
+
+**Arguments:**
+
+`<nation>` - [DBNation](arguments#dbnation)
+nation id, name or url
+`[-u update]` - [boolean](arguments#boolean)
 
 **Permission:**
 - [Role(MEMBER)](permissions#role)
@@ -2649,6 +2937,21 @@ nation id, name or url
 
 ---
 
+## /nation revenue
+`This command is public`
+
+Get the revenue of nations or alliances
+Equilibrium taxrate is where the value of raws consumed matches the value taxed
+
+**Arguments:**
+
+`<nations>` - [NationList](arguments#nationlist)
+A comma separated list of nations, alliances and filters
+`[-s snapshotDate]` - [Long\[Timestamp\]](arguments#longtimestamp)
+A unix timestamp, a DMY date or a time difference that will resolve to a timestamp from the current date
+
+---
+
 ## /nation score
 `This command is public`
 
@@ -2674,6 +2977,115 @@ A decimal number
 
 ---
 
+## /nation sheet NationSheet
+A sheet of nations stats with customizable columns
+See <https://github.com/xdnw/diplocutus/wiki/nation_placeholders> for a list of placeholders
+
+**Arguments:**
+
+`<nations>` - [NationList](arguments#nationlist)
+A comma separated list of nations, alliances and filters
+`<columns>` - [List&lt;String&gt;\[TextArea\]](arguments#liststringtextarea)
+A space separated list of columns to use in the sheet
+Can include NationAttribute as placeholders in columns
+All NationAttribute placeholders must be surrounded by {} e.g. {nation}
+(Multiple words or text separated by spaces
+Use quotes for multi-word arguments)
+`[-t snapshotTime]` - [Long\[Timestamp\]](arguments#longtimestamp)
+A unix timestamp, a DMY date or a time difference that will resolve to a timestamp from the current date
+`[-s sheet]` - [SpreadSheet](arguments#spreadsheet)
+A google spreadsheet id or url
+For shorthand, use a comma when specifying the sheet tab e.g. `sheet:ID,TAB_NAME`For a url, append `#gid=1234` or `#tab=tabName` to specify the id of the tab to use
+
+**Permission:**
+- [Role(MILCOM/ECON/INTERNAL_AFFAIRS, any)](permissions#role)
+
+---
+
+## /nation stats ranking
+`This command is public`
+
+Rank nations by an attribute
+
+**Arguments:**
+
+`<nations>` - [NationList](arguments#nationlist)
+A comma separated list of nations, alliances and filters
+`<attribute>` - [NationAttributeDouble](arguments#nationattributedouble)
+A completed nation attribute that accepts no arguments and returns a number
+To get the attribute for an attribute with arguments, you must provide a value in brackets
+See: <https://github.com/xdnw/diplocutus/wiki/nation_placeholders>
+`[-a groupByAlliance]` - [boolean](arguments#boolean)
+`[-r reverseOrder]` - [boolean](arguments#boolean)
+`[-s snapshotDate]` - [Long\[Timestamp\]](arguments#longtimestamp)
+A unix timestamp, a DMY date or a time difference that will resolve to a timestamp from the current date
+`[-t total]` - [boolean](arguments#boolean)
+Total value instead of average per nation
+
+---
+
+## /nation stockpile
+View the resources in a nation or alliance
+
+**Arguments:**
+
+`<nationOrAlliance>` - [NationOrAlliance](arguments#nationoralliance)
+A nation or alliance name, url or id. Prefix with `AA:` or `nation:` to avoid ambiguity if there exists both by the same name or id
+
+**Permission:**
+- [Role(MEMBER)](permissions#role)
+- [IsAlliance](permissions#isalliance)
+
+---
+
+## /nation wars
+`This command is public`
+
+Show war info for a nation
+
+**Arguments:**
+
+`<nation>` - [DBNation](arguments#dbnation)
+nation id, name or url
+
+---
+
+## /nation who
+`This command is public`
+
+Get detailed information about a nation
+Nation argument can be nation name, id, link, or discord tag
+e.g. `!who @borg`
+
+**Arguments:**
+
+`<nationOrAlliances>` - [Set&lt;NationOrAlliance&gt;](arguments#setnationoralliance)
+The nations to get info about
+(A comma separated list of nations and alliances)
+`[sortBy]` - [NationAttributeDouble](arguments#nationattributedouble)
+Sort any listed nations by this attribute
+(A completed nation attribute that accepts no arguments and returns a number
+To get the attribute for an attribute with arguments, you must provide a value in brackets
+See: <https://github.com/xdnw/diplocutus/wiki/nation_placeholders>)
+`[-l list]` - [boolean](arguments#boolean)
+List the nations instead of just providing a summary
+`[-a listAlliances]` - [boolean](arguments#boolean)
+List the alliances of the provided nation
+`[-r listRawUserIds]` - [boolean](arguments#boolean)
+List the discord user ids of each nation
+`[-m listMentions]` - [boolean](arguments#boolean)
+List the discord user mentions of each nation
+`[-i listInfo]` - [boolean](arguments#boolean)
+List paginated info of each nation
+`[-c listChannels]` - [boolean](arguments#boolean)
+List all interview channels of each nation
+`[-s snapshotDate]` - [Long\[Timestamp\]](arguments#longtimestamp)
+A unix timestamp, a DMY date or a time difference that will resolve to a timestamp from the current date
+`[-p page]` - [Integer](arguments#integer)
+A whole number
+
+---
+
 ## /project cost
 `This command is public`
 
@@ -2696,6 +3108,24 @@ A decimal number
 
 ---
 
+## /project sheet
+Sheet of projects each nation has
+
+**Arguments:**
+
+`<nations>` - [NationList](arguments#nationlist)
+A comma separated list of nations, alliances and filters
+`[-s sheet]` - [SpreadSheet](arguments#spreadsheet)
+A google spreadsheet id or url
+For shorthand, use a comma when specifying the sheet tab e.g. `sheet:ID,TAB_NAME`For a url, append `#gid=1234` or `#tab=tabName` to specify the id of the tab to use
+`[-t snapshotTime]` - [Long\[Timestamp\]](arguments#longtimestamp)
+A unix timestamp, a DMY date or a time difference that will resolve to a timestamp from the current date
+
+**Permission:**
+- [Role(ECON/INTERNAL_AFFAIRS, any)](permissions#role)
+
+---
+
 ## /register
 `This command is public`
 
@@ -2705,6 +3135,8 @@ Register your discord user with your Diplomacy and Strife nation.
 
 `<nation>` - [DBNation](arguments#dbnation)
 nation id, name or url
+`[user]` - [User](arguments#user)
+A discord user mention, or if a nation name, id or url if they are registered
 
 ---
 
@@ -3192,6 +3624,36 @@ A comma separated list of resource types
 
 ---
 
+## /selection_alias add technology
+Add an alias for a selection of technology
+
+**Arguments:**
+
+`<name>` - [String](arguments#string)
+A single line of text
+`<policies>` - [Set&lt;Technology&gt;](arguments#settechnology)
+A Technology
+
+**Permission:**
+- [Role(INTERNAL_AFFAIRS_STAFF/MILCOM/ECON_STAFF/FOREIGN_AFFAIRS_STAFF/ECON/FOREIGN_AFFAIRS, any)](permissions#role)
+
+---
+
+## /selection_alias add timedpolicy
+Add an alias for a selection of policy
+
+**Arguments:**
+
+`<name>` - [String](arguments#string)
+A single line of text
+`<policies>` - [Set&lt;TimedPolicy&gt;](arguments#settimedpolicy)
+A timed policy
+
+**Permission:**
+- [Role(INTERNAL_AFFAIRS_STAFF/MILCOM/ECON_STAFF/FOREIGN_AFFAIRS_STAFF/ECON/FOREIGN_AFFAIRS, any)](permissions#role)
+
+---
+
 ## /selection_alias add treaty
 Add an alias for a selection of treaties
 
@@ -3506,6 +3968,19 @@ Priority is first to last (so put defaults at the bottom)
 
 ---
 
+## /settings_audit WARCHEST_PER_INFRA
+Amount of warchest to recommend per infra in form `{fuel=1.0}`
+
+**Arguments:**
+
+`<amount>` - [Map&lt;ResourceType, Double&gt;](arguments#mapresourcetype-double)
+A comma separated list of resources and their amounts
+
+**Permission:**
+- [Role(ADMIN)](permissions#role)
+
+---
+
 ## /settings_audit addRequiredMMR
 Set the required MMR based on nation criteria
 See: <https://github.com/xdnw/diplocutus/wiki/nation_placeholders>
@@ -3574,6 +4049,36 @@ Whether members's deposits are displayed by default with a breakdown of each cat
 **Arguments:**
 
 `<enabled>` - [boolean](arguments#boolean)
+
+**Permission:**
+- [Role(ADMIN)](permissions#role)
+
+---
+
+## /settings_bank_info GRANT_REQUEST_ALERTS
+The #channel to receive alerts for grant requests
+`ECON` are pinged for grant requests
+`/role setalias locutusrole: ECON discordrole: `
+
+**Arguments:**
+
+`<channel>` - [MessageChannel](arguments#messagechannel)
+A discord channel name or mention
+
+**Permission:**
+- [Role(ADMIN)](permissions#role)
+
+---
+
+## /settings_bank_info LOAN_REQUEST_ALERTS
+The #channel to receive alerts for loan requests
+`ECON` are pinged for loan requests
+`/role setalias locutusrole: ECON discordrole: `
+
+**Arguments:**
+
+`<channel>` - [MessageChannel](arguments#messagechannel)
+A discord channel name or mention
 
 **Permission:**
 - [Role(ADMIN)](permissions#role)
@@ -3678,7 +4183,7 @@ A whole number
 ---
 
 ## /settings_foreign_affairs EMBASSY_CATEGORY
-The name or id of the CATEGORY you would like embassy channels created in (for </embassy:1283177442806333463>)
+The name or id of the CATEGORY you would like embassy channels created in (for </embassy:1334801695330275341>)
 
 **Arguments:**
 
@@ -3718,7 +4223,7 @@ A discord channel name or mention
 
 ## /settings_game_alerts GAME_ALLIANCE_EXODUS_ALERTS
 The #channel to receive alerts when multiple 5+ members leave an alliance
-See also: </settings_game_alerts alliance_exodus_top_x:1283177442340638739>
+See also: </settings_game_alerts alliance_exodus_top_x:1334801695024091164>
 
 **Arguments:**
 
@@ -3744,7 +4249,7 @@ A discord channel name or mention
 ---
 
 ## /settings_interview ARCHIVE_CATEGORY
-The name or id of the CATEGORY you would like </channel close current:1283177442806333470> to move channels to
+The name or id of the CATEGORY you would like </channel close current:1334801695435128833> to move channels to
 
 **Arguments:**
 
@@ -3836,7 +4341,7 @@ A discord channel name or mention
 
 ## /settings_orbis_alerts REPORT_ALERT_CHANNEL
 The channel to receive alerts when any nation or user is reported to the bot
-See </report add:1283177442722316288>
+See </report add:1334801695112167466>
 
 **Arguments:**
 
@@ -3939,7 +4444,7 @@ A discord channel name or mention
 ---
 
 ## /settings_role ASSIGNABLE_ROLES
-Map roles that can be assigned (or removed). See </self create:1283177442533441543> </role removeassignablerole:1283177442533441545> </self add:1283177442533441543> </self remove:1283177442533441543>
+Map roles that can be assigned (or removed). See </self create:1334801695112167463> </role removeassignablerole:1334801695112167465> </self add:1334801695112167463> </self remove:1334801695112167463>
 
 **Arguments:**
 
@@ -3953,7 +4458,7 @@ A map of a discord role to a set of roles (comma separated)
 
 ## /settings_role AUTONICK
 Options: { FALSE,LEADER,NATION,DISCORD,NICKNAME }
-See also: </role clearnicks:1283177442533441545>
+See also: </role clearnicks:1334801695112167465>
 
 **Arguments:**
 
@@ -3969,9 +4474,9 @@ Mode for automatically giving discord nicknames
 Options: { FALSE,ALL,ALLIES }
 See also:
 - `/coalition create coalitionname: MASKED_ALLIANCES`
-- </role clearallianceroles:1283177442533441545>
-- </settings_role autorole_members:1283177442340638734>
-- </settings_role autorole_top_x:1283177442340638734>
+- </role clearallianceroles:1334801695112167465>
+- </settings_role autorole_members:1334801695024091160>
+- </settings_role autorole_top_x:1334801695024091160>
 
 **Arguments:**
 
@@ -4062,7 +4567,7 @@ In the form:
 ```
 Use `*` as the filter to match all nations.
 Only alliance members can be given roles
-Use </role autoassign:1283177442533441545> to auto assign
+Use </role autoassign:1334801695112167465> to auto assign
 
 **Arguments:**
 
@@ -4084,7 +4589,7 @@ Only alliance members can be given role
 ---
 
 ## /settings_role addAssignableRole
-Map roles that can be assigned (or removed). See </self create:1283177442533441543> </role removeassignablerole:1283177442533441545> </self add:1283177442533441543> </self remove:1283177442533441543>
+Map roles that can be assigned (or removed). See </self create:1334801695112167463> </role removeassignablerole:1334801695112167465> </self add:1334801695112167463> </self remove:1334801695112167463>
 
 **Arguments:**
 
@@ -4109,7 +4614,7 @@ In the form:
 ```
 Use `*` as the filter to match all nations.
 Only alliance members can be given roles
-Use </role autoassign:1283177442533441545> to auto assign
+Use </role autoassign:1334801695112167465> to auto assign
 
 **Arguments:**
 
@@ -4865,6 +5370,88 @@ A game resource
 
 ---
 
+## /sheet_template add technology
+Add columns to a Technology sheet
+
+**Arguments:**
+
+`[-s sheet]` - [SheetTemplate](arguments#sheettemplate)
+A sheet template name that has been created in this guild
+Sheet templates are column formats for a sheet
+Templates, each with a selection can be used to generate multi-tabbed spreadsheets
+If the command supports it, you can specify a new template inline
+`[a]` - [TypedFunction&lt;Technology, String&gt;](arguments#typedfunctiontechnology-string)
+A Technology
+`[b]` - [TypedFunction&lt;Technology, String&gt;](arguments#typedfunctiontechnology-string)
+`[c]` - [TypedFunction&lt;Technology, String&gt;](arguments#typedfunctiontechnology-string)
+`[d]` - [TypedFunction&lt;Technology, String&gt;](arguments#typedfunctiontechnology-string)
+`[e]` - [TypedFunction&lt;Technology, String&gt;](arguments#typedfunctiontechnology-string)
+`[f]` - [TypedFunction&lt;Technology, String&gt;](arguments#typedfunctiontechnology-string)
+`[g]` - [TypedFunction&lt;Technology, String&gt;](arguments#typedfunctiontechnology-string)
+`[h]` - [TypedFunction&lt;Technology, String&gt;](arguments#typedfunctiontechnology-string)
+`[i]` - [TypedFunction&lt;Technology, String&gt;](arguments#typedfunctiontechnology-string)
+`[j]` - [TypedFunction&lt;Technology, String&gt;](arguments#typedfunctiontechnology-string)
+`[k]` - [TypedFunction&lt;Technology, String&gt;](arguments#typedfunctiontechnology-string)
+`[l]` - [TypedFunction&lt;Technology, String&gt;](arguments#typedfunctiontechnology-string)
+`[m]` - [TypedFunction&lt;Technology, String&gt;](arguments#typedfunctiontechnology-string)
+`[n]` - [TypedFunction&lt;Technology, String&gt;](arguments#typedfunctiontechnology-string)
+`[o]` - [TypedFunction&lt;Technology, String&gt;](arguments#typedfunctiontechnology-string)
+`[p]` - [TypedFunction&lt;Technology, String&gt;](arguments#typedfunctiontechnology-string)
+`[q]` - [TypedFunction&lt;Technology, String&gt;](arguments#typedfunctiontechnology-string)
+`[r]` - [TypedFunction&lt;Technology, String&gt;](arguments#typedfunctiontechnology-string)
+`[s]` - [TypedFunction&lt;Technology, String&gt;](arguments#typedfunctiontechnology-string)
+`[t]` - [TypedFunction&lt;Technology, String&gt;](arguments#typedfunctiontechnology-string)
+`[u]` - [TypedFunction&lt;Technology, String&gt;](arguments#typedfunctiontechnology-string)
+`[v]` - [TypedFunction&lt;Technology, String&gt;](arguments#typedfunctiontechnology-string)
+`[w]` - [TypedFunction&lt;Technology, String&gt;](arguments#typedfunctiontechnology-string)
+`[x]` - [TypedFunction&lt;Technology, String&gt;](arguments#typedfunctiontechnology-string)
+
+**Permission:**
+- [Role(INTERNAL_AFFAIRS_STAFF/MILCOM/ECON_STAFF/FOREIGN_AFFAIRS_STAFF/ECON/FOREIGN_AFFAIRS, any)](permissions#role)
+
+---
+
+## /sheet_template add timedpolicy
+Add columns to a Policy sheet
+
+**Arguments:**
+
+`[-s sheet]` - [SheetTemplate](arguments#sheettemplate)
+A sheet template name that has been created in this guild
+Sheet templates are column formats for a sheet
+Templates, each with a selection can be used to generate multi-tabbed spreadsheets
+If the command supports it, you can specify a new template inline
+`[a]` - [TypedFunction&lt;TimedPolicy, String&gt;](arguments#typedfunctiontimedpolicy-string)
+A timed policy
+`[b]` - [TypedFunction&lt;TimedPolicy, String&gt;](arguments#typedfunctiontimedpolicy-string)
+`[c]` - [TypedFunction&lt;TimedPolicy, String&gt;](arguments#typedfunctiontimedpolicy-string)
+`[d]` - [TypedFunction&lt;TimedPolicy, String&gt;](arguments#typedfunctiontimedpolicy-string)
+`[e]` - [TypedFunction&lt;TimedPolicy, String&gt;](arguments#typedfunctiontimedpolicy-string)
+`[f]` - [TypedFunction&lt;TimedPolicy, String&gt;](arguments#typedfunctiontimedpolicy-string)
+`[g]` - [TypedFunction&lt;TimedPolicy, String&gt;](arguments#typedfunctiontimedpolicy-string)
+`[h]` - [TypedFunction&lt;TimedPolicy, String&gt;](arguments#typedfunctiontimedpolicy-string)
+`[i]` - [TypedFunction&lt;TimedPolicy, String&gt;](arguments#typedfunctiontimedpolicy-string)
+`[j]` - [TypedFunction&lt;TimedPolicy, String&gt;](arguments#typedfunctiontimedpolicy-string)
+`[k]` - [TypedFunction&lt;TimedPolicy, String&gt;](arguments#typedfunctiontimedpolicy-string)
+`[l]` - [TypedFunction&lt;TimedPolicy, String&gt;](arguments#typedfunctiontimedpolicy-string)
+`[m]` - [TypedFunction&lt;TimedPolicy, String&gt;](arguments#typedfunctiontimedpolicy-string)
+`[n]` - [TypedFunction&lt;TimedPolicy, String&gt;](arguments#typedfunctiontimedpolicy-string)
+`[o]` - [TypedFunction&lt;TimedPolicy, String&gt;](arguments#typedfunctiontimedpolicy-string)
+`[p]` - [TypedFunction&lt;TimedPolicy, String&gt;](arguments#typedfunctiontimedpolicy-string)
+`[q]` - [TypedFunction&lt;TimedPolicy, String&gt;](arguments#typedfunctiontimedpolicy-string)
+`[r]` - [TypedFunction&lt;TimedPolicy, String&gt;](arguments#typedfunctiontimedpolicy-string)
+`[s]` - [TypedFunction&lt;TimedPolicy, String&gt;](arguments#typedfunctiontimedpolicy-string)
+`[t]` - [TypedFunction&lt;TimedPolicy, String&gt;](arguments#typedfunctiontimedpolicy-string)
+`[u]` - [TypedFunction&lt;TimedPolicy, String&gt;](arguments#typedfunctiontimedpolicy-string)
+`[v]` - [TypedFunction&lt;TimedPolicy, String&gt;](arguments#typedfunctiontimedpolicy-string)
+`[w]` - [TypedFunction&lt;TimedPolicy, String&gt;](arguments#typedfunctiontimedpolicy-string)
+`[x]` - [TypedFunction&lt;TimedPolicy, String&gt;](arguments#typedfunctiontimedpolicy-string)
+
+**Permission:**
+- [Role(INTERNAL_AFFAIRS_STAFF/MILCOM/ECON_STAFF/FOREIGN_AFFAIRS_STAFF/ECON/FOREIGN_AFFAIRS, any)](permissions#role)
+
+---
+
 ## /sheet_template add treaty
 Add columns to a Treaty sheet
 
@@ -5111,6 +5698,75 @@ If the command supports it, you can specify a new template inline
 
 ---
 
+## /sheets_econ revenue
+Get a sheet of members and their revenue (compared to optimal city builds)
+
+**Arguments:**
+
+`<nations>` - [NationList](arguments#nationlist)
+A comma separated list of nations, alliances and filters
+`[-s sheet]` - [SpreadSheet](arguments#spreadsheet)
+A google spreadsheet id or url
+For shorthand, use a comma when specifying the sheet tab e.g. `sheet:ID,TAB_NAME`For a url, append `#gid=1234` or `#tab=tabName` to specify the id of the tab to use
+`[-t snapshotTime]` - [Long\[Timestamp\]](arguments#longtimestamp)
+A unix timestamp, a DMY date or a time difference that will resolve to a timestamp from the current date
+
+**Permission:**
+- [Role(ECON_STAFF/ECON)](permissions#role)
+- [IsAlliance](permissions#isalliance)
+
+---
+
+## /sheets_econ stockpile
+List all nations in the alliance and their in-game resource stockpile
+
+**Arguments:**
+
+__Optional: Specify Nations:__
+> `[nationFilter]` - [NationList](arguments#nationlist)
+> Only include stockpiles from these nations
+> (A comma separated list of nations, alliances and filters)
+__Display Options:__
+> `[-n normalize]` - [boolean](arguments#boolean)
+> Divide stockpiles by city count
+
+`[-f forceUpdate]` - [boolean](arguments#boolean)
+
+**Permission:**
+- [Role(ECON_STAFF/ECON, any)](permissions#role)
+- [IsAlliance](permissions#isalliance)
+
+---
+
+## /sheets_econ warchest
+Get a sheet of members and their saved up warchest (can include deposits and potential revenue)
+
+**Arguments:**
+
+`<nations>` - [Set&lt;DBNation&gt;](arguments#setdbnation)
+A comma separated list of nations, alliances and filters
+`[-c perInfraWarchest]` - [Map&lt;ResourceType, Double&gt;](arguments#mapresourcetype-double)
+The required warchest per infra. Else uses the guild default
+(A comma separated list of resources and their amounts)
+`[-g includeGrants]` - [boolean](arguments#boolean)
+Count current grants against warchest totals
+`[-n doNotNormalizeDeposits]` - [boolean](arguments#boolean)
+If negative deposits are NOT normalized (to ignore negatives)
+`[-d includeDeposits]` - [boolean](arguments#boolean)
+If deposits are included in warchest totals
+`[-e ignoreStockpileInExcess]` - [boolean](arguments#boolean)
+Do not count resources above the required amount toward total warchest value
+`[-r includeRevenueDays]` - [Integer](arguments#integer)
+Include days of potential revenue toward warchest resources
+(A whole number)
+`[-f forceUpdate]` - [boolean](arguments#boolean)
+
+**Permission:**
+- [Role(ECON_STAFF/ECON/MILCOM/MILCOM_NO_PINGS)](permissions#role)
+- [IsAlliance](permissions#isalliance)
+
+---
+
 ## /sheets_ia ActivitySheet
 Generate a sheet of nation login activity from a nation id over a timeframe
 The columns are the 7 days of the week and then turns of the day (12)
@@ -5160,31 +5816,6 @@ For shorthand, use a comma when specifying the sheet tab e.g. `sheet:ID,TAB_NAME
 
 ---
 
-## /sheets_ia NationSheet
-A sheet of nations stats with customizable columns
-See <https://github.com/xdnw/diplocutus/wiki/nation_placeholders> for a list of placeholders
-
-**Arguments:**
-
-`<nations>` - [NationList](arguments#nationlist)
-A comma separated list of nations, alliances and filters
-`<columns>` - [List&lt;String&gt;\[TextArea\]](arguments#liststringtextarea)
-A space separated list of columns to use in the sheet
-Can include NationAttribute as placeholders in columns
-All NationAttribute placeholders must be surrounded by {} e.g. {nation}
-(Multiple words or text separated by spaces
-Use quotes for multi-word arguments)
-`[-t snapshotTime]` - [Long\[Timestamp\]](arguments#longtimestamp)
-A unix timestamp, a DMY date or a time difference that will resolve to a timestamp from the current date
-`[-s sheet]` - [SpreadSheet](arguments#spreadsheet)
-A google spreadsheet id or url
-For shorthand, use a comma when specifying the sheet tab e.g. `sheet:ID,TAB_NAME`For a url, append `#gid=1234` or `#tab=tabName` to specify the id of the tab to use
-
-**Permission:**
-- [Role(MILCOM/ECON/INTERNAL_AFFAIRS, any)](permissions#role)
-
----
-
 ## /sheets_ia activity_date
 Generate a sheet of nation login activity from a nation id over a timeframe
 The sheet columns are the dates with the values being either 1 or 0 for logging in or not
@@ -5205,6 +5836,28 @@ For shorthand, use a comma when specifying the sheet tab e.g. `sheet:ID,TAB_NAME
 
 **Permission:**
 - [Role(MILCOM/INTERNAL_AFFAIRS/ECON, any)](permissions#role)
+
+---
+
+## /sheets_ia alliance_sheet
+Create a sheet of alliances with customized columns
+See <https://github.com/xdnw/diplocutus/wiki/nation_placeholders> for a list of placeholders
+
+**Arguments:**
+
+`<nations>` - [Set&lt;DBNation&gt;](arguments#setdbnation)
+The nations to include in each alliance
+(A comma separated list of nations, alliances and filters)
+`<columns>` - [List&lt;String&gt;\[TextArea\]](arguments#liststringtextarea)
+The columns to use in the sheet
+(Multiple words or text separated by spaces
+Use quotes for multi-word arguments)
+`[-s sheet]` - [SpreadSheet](arguments#spreadsheet)
+A google spreadsheet id or url
+For shorthand, use a comma when specifying the sheet tab e.g. `sheet:ID,TAB_NAME`For a url, append `#gid=1234` or `#tab=tabName` to specify the id of the tab to use
+
+**Permission:**
+- [Role(MILCOM/INTERNAL_AFFAIRS/ECON/FOREIGN_AFFAIRS, any)](permissions#role)
 
 ---
 
@@ -5251,6 +5904,23 @@ For shorthand, use a comma when specifying the sheet tab e.g. `sheet:ID,TAB_NAME
 
 ---
 
+## /sheets_milcom quality
+Generate a sheet of nation military quality
+
+**Arguments:**
+
+`<nations>` - [Set&lt;DBNation&gt;](arguments#setdbnation)
+A comma separated list of nations, alliances and filters
+`[-s sheet]` - [SpreadSheet](arguments#spreadsheet)
+A google spreadsheet id or url
+For shorthand, use a comma when specifying the sheet tab e.g. `sheet:ID,TAB_NAME`For a url, append `#gid=1234` or `#tab=tabName` to specify the id of the tab to use
+`[-f forceUpdate]` - [boolean](arguments#boolean)
+
+**Permission:**
+- [Role(MILCOM/INTERNAL_AFFAIRS/ECON, any)](permissions#role)
+
+---
+
 ## /sheets_milcom war_sheet
 Generate a sheet of active wars between two coalitions (allies, enemies)
 Add `-i` to list concluded wars
@@ -5280,20 +5950,76 @@ For shorthand, use a comma when specifying the sheet tab e.g. `sheet:ID,TAB_NAME
 
 ---
 
-## /stats_other recruitmentRankings
+## /stats_tier attribute_tier_graph
 `This command is public`
 
-Rank alliances by their new members over a timeframe
+Graph the attributes of the nations of two coalitions by city count
+e.g. How many nations, soldiers etc. are at each city
 
 **Arguments:**
 
-`<cutoff>` - [long\[Timestamp\]](arguments#longtimestamp)
-Date to start from
-(A unix timestamp, a DMY date or a time difference that will resolve to a timestamp from the current date)
-`[topX=80]` - [int](arguments#int)
-Top X alliances to show in the ranking
-(A whole number)
-`[-u uploadFile]` - [boolean](arguments#boolean)
+`<metric>` - [NationAttributeDouble](arguments#nationattributedouble)
+A completed nation attribute that accepts no arguments and returns a number
+To get the attribute for an attribute with arguments, you must provide a value in brackets
+See: <https://github.com/xdnw/diplocutus/wiki/nation_placeholders>
+`<groupBy>` - [NationAttributeDouble](arguments#nationattributedouble)
+`<coalition1>` - [NationList](arguments#nationlist)
+A comma separated list of nations, alliances and filters
+`<coalition2>` - [NationList](arguments#nationlist)
+`[-f factor]` - [Double](arguments#double)
+A decimal number
+`[-i includeInactives]` - [boolean](arguments#boolean)
+`[-a includeApplicants]` - [boolean](arguments#boolean)
+`[-t total]` - [boolean](arguments#boolean)
+Compare the sum of each nation's attribute in the coalition instead of average
+`[-j attachJson]` - [boolean](arguments#boolean)
+`[-v attachCsv]` - [boolean](arguments#boolean)
+`[-s snapshotDate]` - [Long\[Timestamp\]](arguments#longtimestamp)
+A unix timestamp, a DMY date or a time difference that will resolve to a timestamp from the current date
+
+---
+
+## /stats_tier score
+`This command is public`
+
+Generate a graph of nation counts by score between two coalitions
+
+**Arguments:**
+
+`<coalition1>` - [NationList](arguments#nationlist)
+A comma separated list of nations, alliances and filters
+`<coalition2>` - [NationList](arguments#nationlist)
+`[-i includeInactives]` - [boolean](arguments#boolean)
+`[-a includeApplicants]` - [boolean](arguments#boolean)
+`[-s snapshotDate]` - [Long\[Timestamp\]](arguments#longtimestamp)
+A unix timestamp, a DMY date or a time difference that will resolve to a timestamp from the current date
+`[-j attachJson]` - [boolean](arguments#boolean)
+`[-c attachCsv]` - [boolean](arguments#boolean)
+
+---
+
+## /stats_tier strength
+`This command is public`
+
+Generate a graph of nation military strength by score between two coalitions
+1 tank = 1/32 aircraft for strength calculations
+Effective score range is limited to 1.75x with a linear reduction of strength up to 40% to account for up-declares
+
+**Arguments:**
+
+`<coalition1>` - [NationList](arguments#nationlist)
+A comma separated list of nations, alliances and filters
+`<coalition2>` - [NationList](arguments#nationlist)
+`[-a strength_metric]` - [NationAttributeDouble](arguments#nationattributedouble)
+A completed nation attribute that accepts no arguments and returns a number
+To get the attribute for an attribute with arguments, you must provide a value in brackets
+See: <https://github.com/xdnw/diplocutus/wiki/nation_placeholders>
+`[-i includeInactives]` - [boolean](arguments#boolean)
+`[-n includeApplicants]` - [boolean](arguments#boolean)
+`[-s snapshotDate]` - [Long\[Timestamp\]](arguments#longtimestamp)
+A unix timestamp, a DMY date or a time difference that will resolve to a timestamp from the current date
+`[-j attachJson]` - [boolean](arguments#boolean)
+`[-v attachCsv]` - [boolean](arguments#boolean)
 
 ---
 
@@ -5414,6 +6140,106 @@ A whole number
 
 ---
 
+## /war counter auto
+Auto generate counters
+Add `-p` to ping users that are added
+Add `-a` to skip adding users
+Add `-m` to send standard counter messages
+
+**Arguments:**
+
+`<enemy>` - [DBNation](arguments#dbnation)
+nation id, name or url
+`[attackers]` - [Set&lt;DBNation&gt;](arguments#setdbnation)
+Nations to counter with
+Default: This guild's alliance nations
+(A comma separated list of nations, alliances and filters)
+`[max=3]` - [int](arguments#int)
+Max number of nations to counter with
+(A whole number)
+`[-p pingMembers]` - [boolean](arguments#boolean)
+Ping the countering nations on discord
+`[-a skipAddMembers]` - [boolean](arguments#boolean)
+Do not add countering nations to a war room for the enemy
+`[-m sendMail]` - [boolean](arguments#boolean)
+Send counter message ingame to the nations countering
+
+**Permission:**
+- [Role(MILCOM)](permissions#role)
+
+---
+
+## /war counter nation
+Get a list of nations to counter an enemy
+
+**Arguments:**
+
+`<target>` - [DBNation](arguments#dbnation)
+nation id, name or url
+__Counter Options:__
+> `By default active alliance members with free war slots will be used`
+> `[counterWith]` - [Set&lt;DBNation&gt;](arguments#setdbnation)
+> Nations to counter with
+> Default: This guild's alliance nations
+> (A comma separated list of nations, alliances and filters)
+`[-o allowMaxOffensives]` - [boolean](arguments#boolean)
+Show counters from nations at max offensive wars
+i.e. They can counter when they finish a war
+> `[-w filterWeak]` - [boolean](arguments#boolean)
+> Remove countering nations weaker than the enemy
+> `[-a onlyOnline]` - [boolean](arguments#boolean)
+> Remove countering nations that are inactive (2 days)
+> `[-d requireDiscord]` - [boolean](arguments#boolean)
+> Remove countering nations NOT registered with Locutus
+> `[-s allowSameAlliance]` - [boolean](arguments#boolean)
+> Don't filter out counters from the same alliance as the defender
+
+`[-i includeInactive]` - [boolean](arguments#boolean)
+`[-m includeNonMembers]` - [boolean](arguments#boolean)
+__Display Info:__
+> `[-p ping]` - [boolean](arguments#boolean)
+> Include the discord mention of countering nations
+
+**Permission:**
+- [Role(MILCOM)](permissions#role)
+
+---
+
+## /war counter war_id
+Get a list of nations to counter a war
+Add `-o` to ignore nations with 5 offensive slots
+Add `-w` to filter out weak attackers
+Add `-a` to only list active nations (past hour)
+
+**Arguments:**
+
+`<war>` - [DBWar](arguments#dbwar)
+A war id or url
+`[counterWith]` - [Set&lt;DBNation&gt;](arguments#setdbnation)
+Nations to counter with
+Default: This guild's alliance nations
+(A comma separated list of nations, alliances and filters)
+`[-o allowAttackersWithMaxOffensives]` - [boolean](arguments#boolean)
+Show counters from nations at max offensive wars
+i.e. They can counter when they finish a war
+`[-w filterWeak]` - [boolean](arguments#boolean)
+Remove countering nations weaker than the enemy
+`[-a onlyActive]` - [boolean](arguments#boolean)
+Remove countering nations that are inactive (2 days)
+`[-d requireDiscord]` - [boolean](arguments#boolean)
+Remove countering nations NOT registered with Locutus
+`[-s allowSameAlliance]` - [boolean](arguments#boolean)
+Include counters from the same alliance as the defender
+`[-i includeInactive]` - [boolean](arguments#boolean)
+`[-m includeNonMembers]` - [boolean](arguments#boolean)
+`[-p ping]` - [boolean](arguments#boolean)
+Include the discord mention of countering nations
+
+**Permission:**
+- [Role(MEMBER/MILCOM, any)](permissions#role)
+
+---
+
 ## /war dnr
 `This command is public`
 
@@ -5440,6 +6266,45 @@ A whole number
 
 **Permission:**
 - [Role(MILCOM)](permissions#role)
+
+---
+
+## /war find enemy
+Find a war target that you can hit
+Defaults to `enemies` coalition
+
+**Arguments:**
+
+`[targets=~enemies]` - [Set&lt;DBNation&gt;](arguments#setdbnation)
+A comma separated list of nations, alliances and filters
+`[numResults=8]` - [int](arguments#int)
+A whole number
+`[-r attackerScore]` - [Double](arguments#double)
+Score to search for targets within war range of
+Defaults to your score
+(A decimal number)
+`[-i includeInactives]` - [boolean](arguments#boolean)
+Include inactive nations in the search
+Defaults to false
+`[-a includeApplicants]` - [boolean](arguments#boolean)
+Include applicants in the search
+Defaults to false
+`[-p onlyPriority]` - [boolean](arguments#boolean)
+Only list targets with offensive wars they are winning
+`[-w onlyWeak]` - [boolean](arguments#boolean)
+Only list targets weaker than you
+`[-e onlyEasy]` - [boolean](arguments#boolean)
+Sort by easiest targets
+`[-c onlyLessDev]` - [boolean](arguments#boolean)
+Only list targets with less cities than you
+`[-d resultsInDm]` - [boolean](arguments#boolean)
+Return results in direct message
+`[-s includeStrong]` - [boolean](arguments#boolean)
+Include nations much stronger than you in the search
+Defaults to false
+
+**Permission:**
+- [Role(MEMBER)](permissions#role)
 
 ---
 
@@ -5474,18 +6339,6 @@ Only list targets within range of ALL attackers
 
 **Permission:**
 - [Role(MEMBER)](permissions#role)
-
----
-
-## /war info
-`This command is public`
-
-Show war info for a nation
-
-**Arguments:**
-
-`<nation>` - [DBNation](arguments#dbnation)
-nation id, name or url
 
 ---
 
@@ -5551,6 +6404,40 @@ Delete planning war rooms with no participants
 
 ---
 
+## /war room from_sheet
+Create war rooms from a blitz sheet
+
+**Arguments:**
+
+`<blitzSheet>` - [SpreadSheet](arguments#spreadsheet)
+A google spreadsheet id or url
+For shorthand, use a comma when specifying the sheet tab e.g. `sheet:ID,TAB_NAME`For a url, append `#gid=1234` or `#tab=tabName` to specify the id of the tab to use
+`[customMessage]` - [String](arguments#string)
+Custom message to send in each created war room
+(A single line of text)
+`[-c addCounterMessage]` - [boolean](arguments#boolean)
+If the default counter message should be sent
+`[-p ping]` - [boolean](arguments#boolean)
+If the added member should be pinged in the channel
+`[-m addMember]` - [boolean](arguments#boolean)
+If the member should be added to the war room
+`[-a allowedNations]` - [Set&lt;DBNation&gt;](arguments#setdbnation)
+The nations from the blitz sheet to create war rooms for
+Defaults to everyone
+(A comma separated list of nations, alliances and filters)
+`[-h headerRow]` - [Integer](arguments#integer)
+The row the blitz sheet header is one
+Defaults to first row
+(A whole number)
+`[-l useLeader]` - [boolean](arguments#boolean)
+Parse nation leader instead of nation name
+`[-f force]` - [boolean](arguments#boolean)
+
+**Permission:**
+- [Role(MILCOM)](permissions#role)
+
+---
+
 ## /war room list
 `This command is public`
 
@@ -5603,38 +6490,93 @@ The category to move this channel to
 
 ---
 
-## /who
-`This command is public`
-
-Get detailed information about a nation
-Nation argument can be nation name, id, link, or discord tag
-e.g. `!who @borg`
+## /war sheet blitzsheet
+Generates a a blitz sheet
+A blitz sheet contains a list of defenders (left column) and auto assigns attackers (right columns)
+Note: If the blitz sheet generated has a lot of city updeclares or unslotted enemies it is recommended to go through and remove low priority defenders
+- Low priority could be enemies without a recent offensive war, inactive, low military, or poor activity
+- Example defNations: `~enemies,#position>1,#active_m<4880,#dayssincelastoffensive>200,#dayssince3consecutivelogins>120,#aircraftpct<0.8,#tankpct<=0.6`Note: To avoid updeclares enable `onlyEasyTargets`
 
 **Arguments:**
 
-`<nationOrAlliances>` - [Set&lt;NationOrAlliance&gt;](arguments#setnationoralliance)
-The nations to get info about
-(A comma separated list of nations and alliances)
-`[sortBy]` - [NationAttributeDouble](arguments#nationattributedouble)
-Sort any listed nations by this attribute
-(A completed nation attribute that accepts no arguments and returns a number
-To get the attribute for an attribute with arguments, you must provide a value in brackets
-See: <https://github.com/xdnw/diplocutus/wiki/nation_placeholders>)
-`[-l list]` - [boolean](arguments#boolean)
-List the nations instead of just providing a summary
-`[-a listAlliances]` - [boolean](arguments#boolean)
-List the alliances of the provided nation
-`[-r listRawUserIds]` - [boolean](arguments#boolean)
-List the discord user ids of each nation
-`[-m listMentions]` - [boolean](arguments#boolean)
-List the discord user mentions of each nation
-`[-i listInfo]` - [boolean](arguments#boolean)
-List paginated info of each nation
-`[-c listChannels]` - [boolean](arguments#boolean)
-List all interview channels of each nation
-`[-s snapshotDate]` - [Long\[Timestamp\]](arguments#longtimestamp)
-A unix timestamp, a DMY date or a time difference that will resolve to a timestamp from the current date
-`[-p page]` - [Integer](arguments#integer)
-A whole number
+`<attNations>` - [NationList](arguments#nationlist)
+Nations that should be used for the attackers
+It is recommended to use a google sheet of the attackers available
+(A comma separated list of nations, alliances and filters)
+`<defNations>` - [NationList](arguments#nationlist)
+Nations that should be used for the defenders
+It is recommended to use a google sheet of the priority defenders (unless you are sure you can hit every nation)
+(A comma separated list of nations, alliances and filters)
+`[maxOff=3]` - [int](arguments#int)
+How many offensive slots a nation can have (defaults to 3)
+(A whole number)
+`[sameAAPriority=0]` - [double](arguments#double)
+Value between 0 and 1 to prioritize assigning a target to nations in the same alliance
+Default: 0
+(A decimal number)
+`[sameActivityPriority=0]` - [double](arguments#double)
+Value between 0 and 1 to prioritize assigning targets to nations with similar activity patterns
+Recommended not to use if you know who is attacking
+(A decimal number)
+`[hour=-1]` - [int](arguments#int)
+The hour in the day (UTC, between 0 and 23) when you expect the blitz to happen
+(A whole number)
+`[attActivity=0]` - [double](arguments#double)
+A value between 0 and 1 to filter out attackers below this level of daily activity (default: 0, which is 0%)
+Recommend using if you did not provide a sheet of attackers
+(A decimal number)
+`[defActivity=0]` - [double](arguments#double)
+A value between 0 and 1 to filter out defenders below this level of activity (default: 0)
+Recommend using if you did not provide a sheet of defenders
+(A decimal number)
+`[-w processActiveWars=true]` - [boolean](arguments#boolean)
+Factor in existing wars of attackers and defenders
+i.e. To determine slots available and nation strength
+`[-e onlyEasyTargets]` - [boolean](arguments#boolean)
+Only assign down declares
+`[-c maxStrengthRatio]` - [Double](arguments#double)
+Maximum ratio of defender strength to attacker
+e.g. A value of 1.5 means defenders can have 1.5x more base+unit strength than the attacker
+(A decimal number)
+`[-g maxDevelopmentRatio]` - [Double](arguments#double)
+Maximum ratio of defender development to attacker
+e.g. A value of 1.5 means defenders can have 1.5x more development than the attacker
+(A decimal number)
+`[-s sheet]` - [SpreadSheet](arguments#spreadsheet)
+A google spreadsheet id or url
+For shorthand, use a comma when specifying the sheet tab e.g. `sheet:ID,TAB_NAME`For a url, append `#gid=1234` or `#tab=tabName` to specify the id of the tab to use
+
+**Permission:**
+- [Role(MILCOM)](permissions#role)
+
+---
+
+## /war sheet validate
+Run checks on nations in a blitz sheet
+- In range of their blitz targets- Still in the alliance- Have no more than the provided number of offensive wars
+Sheet columns: `nation`, `att1`, `att1`, `att3`
+
+**Arguments:**
+
+`<sheet>` - [SpreadSheet](arguments#spreadsheet)
+A google spreadsheet id or url
+For shorthand, use a comma when specifying the sheet tab e.g. `sheet:ID,TAB_NAME`For a url, append `#gid=1234` or `#tab=tabName` to specify the id of the tab to use
+`[maxWars=2]` - [int](arguments#int)
+Max wars per attacker
+(A whole number)
+`[nationsFilter=*]` - [Set&lt;DBNation&gt;](arguments#setdbnation)
+Only allow attacking these nations
+(A comma separated list of nations, alliances and filters)
+`[attackerFilter]` - [Set&lt;DBNation&gt;](arguments#setdbnation)
+A comma separated list of nations, alliances and filters
+`[-l useLeader]` - [boolean](arguments#boolean)
+Parse nation leader instead of nation name
+`[-h headerRow]` - [Integer](arguments#integer)
+Which row of the sheet has the header
+Default: 1st row
+(A whole number)
+
+**Permission:**
+- [Role(MILCOM)](permissions#role)
 
 ---
